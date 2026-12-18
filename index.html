@@ -379,6 +379,9 @@
 
         <div class="space-y-2.5 avoid-break">
           <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Kasus 1A: Total Omzet (Harga &times; Qty) Tanpa Kolom Bantu</h4>
+          <blockquote class="border-l-4 border-[#15ACF7] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+            <strong>Rumus :</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=SUMPRODUCT(array1; [array2]; [array3]; ...)</code>
+          </blockquote>
           <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
             <code class="font-mono text-xs sm:text-sm overflow-x-auto">=SUMPRODUCT(B2:B4; C2:C4)</code>
             <button type="button" onclick="copyFormula(this)" data-formula="=SUMPRODUCT(B2:B4; C2:C4)" class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
@@ -415,6 +418,9 @@
           <p class="print-muted text-xs sm:text-sm text-slate-600 dark:text-slate-300">
             <code class="font-mono">MOD(B2:B5; 1)</code> mengambil bagian <strong>jam saja</strong> dari timestamp penuh (<code class="font-mono">Date + Time</code>) dengan batas telat lewat pukul <code class="font-mono">08:00</code>.
           </p>
+          <blockquote class="border-l-4 border-[#15ACF7] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+            <strong>Rumus :</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=SUMPRODUCT(--(kriteria1); --(MOD(number; divisor)&gt;batas_jam))</code>
+          </blockquote>
           <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
             <code class="font-mono text-xs sm:text-sm overflow-x-auto">=SUMPRODUCT(--(A2:A5="Asep"); --(MOD(B2:B5;1)&gt;TIME(8;0;0)))</code>
             <button type="button" onclick="copyFormula(this)" data-formula='=SUMPRODUCT(--(A2:A5="Asep"); --(MOD(B2:B5;1)>TIME(8;0;0)))' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
@@ -451,6 +457,9 @@
 
         <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800 avoid-break">
           <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Kasus 1C: SUMPRODUCT + MOD (Filter Minggu Genap)</h4>
+          <blockquote class="border-l-4 border-[#15ACF7] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+            <strong>Rumus :</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=SUMPRODUCT(--(MOD(number; 2)=0); array_nilai)</code>
+          </blockquote>
           <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
             <code class="font-mono text-xs sm:text-sm overflow-x-auto">=SUMPRODUCT(--(MOD(B2:B5;2)=0); C2:C5)</code>
             <button type="button" onclick="copyFormula(this)" data-formula="=SUMPRODUCT(--(MOD(B2:B5;2)=0); C2:C5)" class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
@@ -490,6 +499,9 @@
       <div class="print-surface print-border bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-6">
         <div class="space-y-2.5 avoid-break">
           <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">1.2 SUMIFS — Total ACV ANDRI TKO di WEEK 48</h3>
+          <blockquote class="border-l-4 border-[#15ACF7] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+            <strong>Rumus :</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=SUMIFS(sum_range; criteria_range1; criteria1; [criteria_range2; criteria2]; ...)</code>
+          </blockquote>
           <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
             <code class="font-mono text-xs sm:text-sm overflow-x-auto">=SUMIFS(C2:C5; A2:A5; "ANDRI TKO"; B2:B5; 48)</code>
             <button type="button" onclick="copyFormula(this)" data-formula='=SUMIFS(C2:C5; A2:A5; "ANDRI TKO"; B2:B5; 48)' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
@@ -513,6 +525,9 @@
 
         <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800 avoid-break">
           <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">1.3 COUNTIFS — Frekuensi Kunjungan DONE Asep</h3>
+          <blockquote class="border-l-4 border-[#15ACF7] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+            <strong>Rumus :</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=COUNTIFS(criteria_range1; criteria1; [criteria_range2; criteria2]; ...)</code>
+          </blockquote>
           <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
             <code class="font-mono text-xs sm:text-sm overflow-x-auto">=COUNTIFS(A2:A5; "Asep"; B2:B5; "DONE")</code>
             <button type="button" onclick="copyFormula(this)" data-formula='=COUNTIFS(A2:A5; "Asep"; B2:B5; "DONE")' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
@@ -536,6 +551,9 @@
 
         <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800 avoid-break">
           <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">1.4 AVERAGEIFS — Rata-Rata ACV LMS-SUKOREJO di WEEK 48</h3>
+          <blockquote class="border-l-4 border-[#15ACF7] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+            <strong>Rumus :</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=AVERAGEIFS(average_range; criteria_range1; criteria1; [criteria_range2; criteria2]; ...)</code>
+          </blockquote>
           <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
             <code class="font-mono text-xs sm:text-sm overflow-x-auto">=AVERAGEIFS(C2:C5; A2:A5; "LMS-SUKOREJO"; B2:B5; 48)</code>
             <button type="button" onclick="copyFormula(this)" data-formula='=AVERAGEIFS(C2:C5; A2:A5; "LMS-SUKOREJO"; B2:B5; 48)' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
@@ -563,10 +581,16 @@
             <strong>Catatan Penulisan:</strong> Excel tidak punya fungsi bawaan <code class="font-mono font-bold">MAXIF</code>. Gunakan nama resminya <strong><code class="font-mono">MAXIFS</code></strong> (dengan huruf <strong>S</strong>).
           </div>
           <div class="grid grid-cols-1 gap-2">
+            <blockquote class="border-l-4 border-[#15ACF7] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+              <strong>Rumus MAXIFS:</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=MAXIFS(max_range; criteria_range1; criteria1; [criteria_range2; criteria2]; ...)</code>
+            </blockquote>
             <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
               <code class="font-mono text-xs sm:text-sm overflow-x-auto">=MAXIFS(C2:C5; A2:A5; "YUDIA CANVAS"; B2:B5; 48)</code>
               <button type="button" onclick="copyFormula(this)" data-formula='=MAXIFS(C2:C5; A2:A5; "YUDIA CANVAS"; B2:B5; 48)' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
             </div>
+            <blockquote class="border-l-4 border-[#4AC0FF] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic mt-1">
+              <strong>Rumus MINIFS:</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=MINIFS(min_range; criteria_range1; criteria1; [criteria_range2; criteria2]; ...)</code>
+            </blockquote>
             <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#4AC0FF] rounded-xl px-4 py-2.5">
               <code class="font-mono text-xs sm:text-sm overflow-x-auto">=MINIFS(C2:C5; A2:A5; "YUDIA CANVAS"; B2:B5; 48)</code>
               <button type="button" onclick="copyFormula(this)" data-formula='=MINIFS(C2:C5; A2:A5; "YUDIA CANVAS"; B2:B5; 48)' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
@@ -790,19 +814,34 @@
 
         <div class="space-y-3 avoid-break">
           <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">3.3 Contoh Rumus &amp; Tabel Hasil</h3>
+          <blockquote class="border-l-4 border-[#15ACF7] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+            <strong>Rumus LOOKUP:</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=LOOKUP(lookup_value; lookup_vector; [result_vector])</code>
+          </blockquote>
 
           <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
             <code class="font-mono text-xs sm:text-sm overflow-x-auto">=LOOKUP("L 9550 BW"; A2:A5; C2:C5)</code>
             <button type="button" onclick="copyFormula(this)" data-formula='=LOOKUP("L 9550 BW"; A2:A5; C2:C5)' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
           </div>
+
+          <blockquote class="border-l-4 border-[#15ACF7] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+            <strong>Rumus VLOOKUP:</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=VLOOKUP(lookup_value; table_array; col_index_num; [range_lookup])</code>
+          </blockquote>
           <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
             <code class="font-mono text-xs sm:text-sm overflow-x-auto">=VLOOKUP("L 8648 AK"; A2:E5; 2; FALSE)</code>
             <button type="button" onclick="copyFormula(this)" data-formula='=VLOOKUP("L 8648 AK"; A2:E5; 2; FALSE)' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
           </div>
+
+          <blockquote class="border-l-4 border-[#15ACF7] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+            <strong>Rumus INDEX MATCH:</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=INDEX(array_hasil; MATCH(lookup_value; lookup_array; 0))</code>
+          </blockquote>
           <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
             <code class="font-mono text-xs sm:text-sm overflow-x-auto">=INDEX(A2:A5; MATCH("BASUKI"; B2:B5; 0))</code>
             <button type="button" onclick="copyFormula(this)" data-formula='=INDEX(A2:A5; MATCH("BASUKI"; B2:B5; 0))' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
           </div>
+
+          <blockquote class="border-l-4 border-[#15ACF7] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+            <strong>Rumus XLOOKUP:</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=XLOOKUP(lookup_value; lookup_array; return_array; [if_not_found]; [match_mode])</code>
+          </blockquote>
           <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
             <code class="font-mono text-xs sm:text-sm overflow-x-auto">=XLOOKUP("L 9999 ZZ"; A2:A5; C2:C5; "Tidak Terdaftar"; 0)</code>
             <button type="button" onclick="copyFormula(this)" data-formula='=XLOOKUP("L 9999 ZZ"; A2:A5; C2:C5; "Tidak Terdaftar"; 0)' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
@@ -836,18 +875,27 @@
 
           <div class="space-y-2">
             <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">1. XLOOKUP — Perkalian Boolean (1 &amp; 0):</div>
+            <blockquote class="border-l-4 border-[#15ACF7] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+              <strong>Rumus :</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=XLOOKUP(1; (range1=kriteria1)*(range2=kriteria2); return_array; [if_not_found])</code>
+            </blockquote>
             <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
               <code class="font-mono text-xs sm:text-sm overflow-x-auto">=XLOOKUP(1; (A2:A5=F2)*(D2:D5=G2); E2:E5; "Tidak Ada")</code>
               <button type="button" onclick="copyFormula(this)" data-formula='=XLOOKUP(1; (A2:A5=F2)*(D2:D5=G2); E2:E5; "Tidak Ada")' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
             </div>
 
             <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">2. XLOOKUP — Penggabungan Teks (&amp;):</div>
+            <blockquote class="border-l-4 border-[#4AC0FF] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+              <strong>Rumus :</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=XLOOKUP(kriteria1&amp;"|"&amp;kriteria2; range1&amp;"|"&amp;range2; return_array; [if_not_found])</code>
+            </blockquote>
             <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#4AC0FF] rounded-xl px-4 py-2.5">
               <code class="font-mono text-xs sm:text-sm overflow-x-auto">=XLOOKUP(F2&amp;"|"&amp;G2; A2:A5&amp;"|"&amp;D2:D5; E2:E5; "Tidak Ada")</code>
               <button type="button" onclick="copyFormula(this)" data-formula='=XLOOKUP(F2&"|"&G2; A2:A5&"|"&D2:D5; E2:E5; "Tidak Ada")' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
             </div>
 
             <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">3. INDEX MATCH — Multi-Kriteria (Semua Versi Excel):</div>
+            <blockquote class="border-l-4 border-[#15ACF7] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+              <strong>Rumus :</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=INDEX(array_hasil; MATCH(1; (range1=kriteria1)*(range2=kriteria2); 0))</code>
+            </blockquote>
             <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
               <code class="font-mono text-xs sm:text-sm overflow-x-auto">=INDEX(E2:E5; MATCH(1; (A2:A5=F2)*(D2:D5=G2); 0))</code>
               <button type="button" onclick="copyFormula(this)" data-formula="=INDEX(E2:E5; MATCH(1; (A2:A5=F2)*(D2:D5=G2); 0))" class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
