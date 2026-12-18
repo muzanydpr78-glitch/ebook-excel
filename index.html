@@ -742,18 +742,47 @@
         </div>
 
         <div class="space-y-2.5 avoid-break">
-          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">3.2 Data Master Referensi (<code class="font-mono text-sm">A2:C4</code>)</h3>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">3.2 Data Master Referensi (<code class="font-mono text-sm">A2:E5</code>)</h3>
           <div class="table-wrap overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 print-border">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[400px]">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[540px]">
               <thead>
                 <tr class="print-table-head bg-slate-800 text-white">
-                  <th class="py-2 px-4 font-semibold">NOPOL (A)</th><th class="py-2 px-4 font-semibold">NAMA_SALES (B)</th><th class="py-2 px-4 font-semibold">DEPO (C)</th>
+                  <th class="py-2 px-4 font-semibold">NOPOL (A)</th>
+                  <th class="py-2 px-4 font-semibold">NAMA_SALES (B)</th>
+                  <th class="py-2 px-4 font-semibold">DEPO (C)</th>
+                  <th class="py-2 px-4 font-semibold text-center">WEEK (D)</th>
+                  <th class="py-2 px-4 font-semibold text-right">ACV (E)</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
-                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4 font-mono">L 8648 AK</td><td class="py-2 px-4">YUDIA CANVAS</td><td class="py-2 px-4">LMS-SUKOREJO</td></tr>
-                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4 font-mono">L 9550 BW</td><td class="py-2 px-4">ADI JUNAEDY</td><td class="py-2 px-4">TIV</td></tr>
-                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4 font-mono">L 8529 UI</td><td class="py-2 px-4">BASUKI</td><td class="py-2 px-4">LMS-SUKOREJO</td></tr>
+                <tr class="bg-white dark:bg-slate-900">
+                  <td class="py-2 px-4 font-mono">L 8648 AK</td>
+                  <td class="py-2 px-4">YUDIA CANVAS</td>
+                  <td class="py-2 px-4">LMS-SUKOREJO</td>
+                  <td class="py-2 px-4 text-center font-mono">48</td>
+                  <td class="py-2 px-4 text-right font-mono font-semibold">4.500</td>
+                </tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40">
+                  <td class="py-2 px-4 font-mono">L 9550 BW</td>
+                  <td class="py-2 px-4">ADI JUNAEDY</td>
+                  <td class="py-2 px-4">TIV</td>
+                  <td class="py-2 px-4 text-center font-mono">48</td>
+                  <td class="py-2 px-4 text-right font-mono">5.000</td>
+                </tr>
+                <tr class="bg-white dark:bg-slate-900">
+                  <td class="py-2 px-4 font-mono">L 8529 UI</td>
+                  <td class="py-2 px-4">BASUKI</td>
+                  <td class="py-2 px-4">LMS-SUKOREJO</td>
+                  <td class="py-2 px-4 text-center font-mono">47</td>
+                  <td class="py-2 px-4 text-right font-mono">3.200</td>
+                </tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40">
+                  <td class="py-2 px-4 font-mono">L 9478 CE</td>
+                  <td class="py-2 px-4">IWAN</td>
+                  <td class="py-2 px-4">TIV</td>
+                  <td class="py-2 px-4 text-center font-mono">48</td>
+                  <td class="py-2 px-4 text-right font-mono">2.800</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -763,20 +792,20 @@
           <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">3.3 Contoh Rumus &amp; Tabel Hasil</h3>
 
           <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
-            <code class="font-mono text-xs sm:text-sm overflow-x-auto">=LOOKUP("L 9550 BW"; A2:A4; C2:C4)</code>
-            <button type="button" onclick="copyFormula(this)" data-formula='=LOOKUP("L 9550 BW"; A2:A4; C2:C4)' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
+            <code class="font-mono text-xs sm:text-sm overflow-x-auto">=LOOKUP("L 9550 BW"; A2:A5; C2:C5)</code>
+            <button type="button" onclick="copyFormula(this)" data-formula='=LOOKUP("L 9550 BW"; A2:A5; C2:C5)' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
           </div>
           <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
-            <code class="font-mono text-xs sm:text-sm overflow-x-auto">=VLOOKUP("L 8648 AK"; A2:C4; 2; FALSE)</code>
-            <button type="button" onclick="copyFormula(this)" data-formula='=VLOOKUP("L 8648 AK"; A2:C4; 2; FALSE)' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
+            <code class="font-mono text-xs sm:text-sm overflow-x-auto">=VLOOKUP("L 8648 AK"; A2:E5; 2; FALSE)</code>
+            <button type="button" onclick="copyFormula(this)" data-formula='=VLOOKUP("L 8648 AK"; A2:E5; 2; FALSE)' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
           </div>
           <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
-            <code class="font-mono text-xs sm:text-sm overflow-x-auto">=INDEX(A2:A4; MATCH("BASUKI"; B2:B4; 0))</code>
-            <button type="button" onclick="copyFormula(this)" data-formula='=INDEX(A2:A4; MATCH("BASUKI"; B2:B4; 0))' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
+            <code class="font-mono text-xs sm:text-sm overflow-x-auto">=INDEX(A2:A5; MATCH("BASUKI"; B2:B5; 0))</code>
+            <button type="button" onclick="copyFormula(this)" data-formula='=INDEX(A2:A5; MATCH("BASUKI"; B2:B5; 0))' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
           </div>
           <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
-            <code class="font-mono text-xs sm:text-sm overflow-x-auto">=XLOOKUP("L 9999 ZZ"; A2:A4; C2:C4; "Tidak Terdaftar"; 0)</code>
-            <button type="button" onclick="copyFormula(this)" data-formula='=XLOOKUP("L 9999 ZZ"; A2:A4; C2:C4; "Tidak Terdaftar"; 0)' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
+            <code class="font-mono text-xs sm:text-sm overflow-x-auto">=XLOOKUP("L 9999 ZZ"; A2:A5; C2:C5; "Tidak Terdaftar"; 0)</code>
+            <button type="button" onclick="copyFormula(this)" data-formula='=XLOOKUP("L 9999 ZZ"; A2:A5; C2:C5; "Tidak Terdaftar"; 0)' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
           </div>
 
           <div class="table-wrap overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 print-border">
@@ -802,36 +831,37 @@
         <div class="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800 avoid-break">
           <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">3.4 Multi-Kriteria: Kombinasi NOPOL (F2) &amp; WEEK (G2)</h3>
           <p class="print-muted text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-            Misalnya sel kriteria <code class="font-mono">F2 = "L 8648 AK"</code> dan <code class="font-mono">G2 = 48</code>, ingin mengambil nilai <code class="font-mono">ACV</code> di kolom <code class="font-mono">D2:D5</code>.
+            Misalnya sel kriteria <code class="font-mono">F2 = "L 8648 AK"</code> dan <code class="font-mono">G2 = 48</code>, ingin mengambil nilai <code class="font-mono">ACV</code> di kolom <code class="font-mono">E2:E5</code> berdasarkan <code class="font-mono">NOPOL</code> (<code class="font-mono">A2:A5</code>) dan <code class="font-mono">WEEK</code> (<code class="font-mono">D2:D5</code>).
           </p>
 
           <div class="space-y-2">
             <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">1. XLOOKUP — Perkalian Boolean (1 &amp; 0):</div>
             <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
-              <code class="font-mono text-xs sm:text-sm overflow-x-auto">=XLOOKUP(1; (A2:A5=F2)*(B2:B5=G2); D2:D5; "Tidak Ada")</code>
-              <button type="button" onclick="copyFormula(this)" data-formula='=XLOOKUP(1; (A2:A5=F2)*(B2:B5=G2); D2:D5; "Tidak Ada")' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
+              <code class="font-mono text-xs sm:text-sm overflow-x-auto">=XLOOKUP(1; (A2:A5=F2)*(D2:D5=G2); E2:E5; "Tidak Ada")</code>
+              <button type="button" onclick="copyFormula(this)" data-formula='=XLOOKUP(1; (A2:A5=F2)*(D2:D5=G2); E2:E5; "Tidak Ada")' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
             </div>
 
             <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">2. XLOOKUP — Penggabungan Teks (&amp;):</div>
             <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#4AC0FF] rounded-xl px-4 py-2.5">
-              <code class="font-mono text-xs sm:text-sm overflow-x-auto">=XLOOKUP(F2&amp;"|"&amp;G2; A2:A5&amp;"|"&amp;B2:B5; D2:D5; "Tidak Ada")</code>
-              <button type="button" onclick="copyFormula(this)" data-formula='=XLOOKUP(F2&"|"&G2; A2:A5&"|"&B2:B5; D2:D5; "Tidak Ada")' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
+              <code class="font-mono text-xs sm:text-sm overflow-x-auto">=XLOOKUP(F2&amp;"|"&amp;G2; A2:A5&amp;"|"&amp;D2:D5; E2:E5; "Tidak Ada")</code>
+              <button type="button" onclick="copyFormula(this)" data-formula='=XLOOKUP(F2&"|"&G2; A2:A5&"|"&D2:D5; E2:E5; "Tidak Ada")' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
             </div>
 
             <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">3. INDEX MATCH — Multi-Kriteria (Semua Versi Excel):</div>
             <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
-              <code class="font-mono text-xs sm:text-sm overflow-x-auto">=INDEX(D2:D5; MATCH(1; (A2:A5=F2)*(B2:B5=G2); 0))</code>
-              <button type="button" onclick="copyFormula(this)" data-formula="=INDEX(D2:D5; MATCH(1; (A2:A5=F2)*(B2:B5=G2); 0))" class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
+              <code class="font-mono text-xs sm:text-sm overflow-x-auto">=INDEX(E2:E5; MATCH(1; (A2:A5=F2)*(D2:D5=G2); 0))</code>
+              <button type="button" onclick="copyFormula(this)" data-formula="=INDEX(E2:E5; MATCH(1; (A2:A5=F2)*(D2:D5=G2); 0))" class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
             </div>
           </div>
 
           <div class="table-wrap overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 print-border">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[460px]">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[640px]">
               <thead>
                 <tr class="print-table-head bg-slate-800 text-white">
                   <th class="py-2 px-4 font-semibold">NOPOL (F2)</th>
                   <th class="py-2 px-4 font-semibold text-center">WEEK (G2)</th>
                   <th class="py-2 px-4 font-semibold">Metode</th>
+                  <th class="py-2 px-4 font-semibold">Perbedaan Utama</th>
                   <th class="py-2 px-4 font-semibold text-right bg-[#15ACF7] text-white">ACV Terambil</th>
                 </tr>
               </thead>
@@ -839,7 +869,22 @@
                 <tr class="bg-white dark:bg-slate-900">
                   <td class="py-2 px-4 font-mono">L 8648 AK</td>
                   <td class="py-2 px-4 text-center font-mono">48</td>
-                  <td class="py-2 px-4">XLOOKUP / INDEX MATCH Multi-Kriteria</td>
+                  <td class="py-2 px-4 font-medium">1. XLOOKUP (Boolean)</td>
+                  <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Paling aman dari tabrakan delimiter; ada fallback <code class="font-mono text-xs">"Tidak Ada"</code>; butuh 365/2021+.</td>
+                  <td class="py-2 px-4 text-right font-mono font-extrabold text-base text-[#0C8AD1] dark:text-[#4AC0FF] bg-sky-50/70 dark:bg-sky-950/30">4.500</td>
+                </tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40">
+                  <td class="py-2 px-4 font-mono">L 8648 AK</td>
+                  <td class="py-2 px-4 text-center font-mono">48</td>
+                  <td class="py-2 px-4 font-medium">2. XLOOKUP (Gabungan &amp;)</td>
+                  <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Mudah dibaca &amp; ada fallback <code class="font-mono text-xs">"Tidak Ada"</code>; rawan bentrok jika nilai mengandung <code class="font-mono text-xs">|</code>.</td>
+                  <td class="py-2 px-4 text-right font-mono font-extrabold text-base text-[#0C8AD1] dark:text-[#4AC0FF] bg-sky-50/70 dark:bg-sky-950/30">4.500</td>
+                </tr>
+                <tr class="bg-white dark:bg-slate-900">
+                  <td class="py-2 px-4 font-mono">L 8648 AK</td>
+                  <td class="py-2 px-4 text-center font-mono">48</td>
+                  <td class="py-2 px-4 font-medium">3. INDEX MATCH (Boolean)</td>
+                  <td class="py-2 px-4 text-slate-600 dark:text-slate-300">Kompatibel semua versi Excel; jika tidak ketemu keluar <code class="font-mono text-xs">#N/A</code> (bungkus <code class="font-mono text-xs">IFERROR</code> bila perlu).</td>
                   <td class="py-2 px-4 text-right font-mono font-extrabold text-base text-[#0C8AD1] dark:text-[#4AC0FF] bg-sky-50/70 dark:bg-sky-950/30">4.500</td>
                 </tr>
               </tbody>
