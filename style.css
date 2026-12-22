@@ -1,0 +1,115 @@
+/* Custom scrollbar for mobile tables */
+.table-wrap::-webkit-scrollbar {
+  height: 6px;
+}
+.table-wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+.table-wrap::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.5);
+  border-radius: 9999px;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reading progress bar */
+#progressBar {
+  width: 0%;
+  transition: width 0.08s linear;
+}
+
+/* Print-to-PDF Optimization */
+@page {
+  size: A4 portrait;
+  margin: 13mm 12mm 14mm 12mm;
+}
+
+@media print {
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 9pt !important;
+    line-height: 1.42 !important;
+  }
+
+  .dark body,
+  .dark .print-surface {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .dark .print-border {
+    border-color: #cbd5e1 !important;
+  }
+  .dark .print-muted {
+    color: #475569 !important;
+  }
+  .dark .print-table-head {
+    background-color: #0f172a !important;
+    color: #ffffff !important;
+  }
+  .dark .print-formula-box {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    border-left-color: #15ACF7 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .page-break {
+    break-before: page !important;
+    page-break-before: always !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+  }
+
+  .avoid-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  h2, h3 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  table {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .table-wrap {
+    overflow: visible !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .cover-card {
+    border-radius: 12px !important;
+    min-height: 245mm !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+}

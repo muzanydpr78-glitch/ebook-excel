@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bab 5: Shortcut Excel - E-Book Excel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#F4F7FB] text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 font-sans antialiased">
+
+  <div class="no-print fixed top-0 left-0 w-full h-1 z-50 bg-transparent">
+    <div id="progressBar" class="h-full bg-gradient-to-r from-[#15ACF7] to-[#4AC0FF]"></div>
+  </div>
+
+  <header class="no-print sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 mt-1">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <a href="index.html" class="flex items-center gap-2 shrink-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-[#15ACF7] to-[#4AC0FF] flex items-center justify-center text-white font-bold shadow-sm text-xs sm:text-sm">mz</div>
+        <div class="hidden sm:block">
+          <div class="text-sm font-bold text-slate-900 dark:text-white leading-tight">E-Book Excel</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">Bab 5 &middot; Shortcut</div>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 px-1 flex-1 justify-start md:justify-center">
+        <a href="bab-4.html" class="px-2.5 py-1.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-[#0C8AD1] dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition-colors">&larr; Bab 4</a>
+        <span class="px-2.5 py-1.5 rounded-full text-xs font-semibold bg-[#15ACF7]/15 text-[#0C8AD1] dark:text-[#4AC0FF] whitespace-nowrap">Bab 5</span>
+        <a href="index.html#toc" class="px-2.5 py-1.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-[#0C8AD1] dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition-colors">Daftar Isi</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="themeToggle" type="button" aria-label="Toggle Dark atau Light Mode" class="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" /></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" /></svg>
+        </button>
+        <button onclick="window.print()" type="button" class="flex items-center gap-1.5 px-3 py-2 sm:py-2.5 rounded-xl bg-[#15ACF7] hover:bg-[#0C8AD1] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" /><rect x="6" y="14" width="12" height="8" rx="1" /></svg>
+          <span class="hidden sm:inline">Cetak / PDF</span>
+          <span class="sm:hidden">PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-6">
+    <article id="bab4" class="space-y-6">
+      <div class="print-surface print-border bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 avoid-break">
+          <span class="inline-block px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950/60 text-[#0C8AD1] dark:text-[#4AC0FF] border border-sky-200 dark:border-sky-800 text-xs font-bold uppercase tracking-wider mb-2">Bab 5 &middot; Produktivitas Keyboard</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Shortcut Excel</h2>
+          <p class="print-muted text-sm text-slate-600 dark:text-slate-300 mt-1">
+            Referensi cepat pintasan keyboard untuk mempercepat pengolahan data, seleksi rentang, navigasi <em>sheet</em>, dan pembuatan laporan operasional.
+          </p>
+        </div>
+
+        <div class="table-wrap overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 print-border">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[500px]">
+            <thead>
+              <tr class="print-table-head bg-slate-900 text-white">
+                <th class="py-2.5 px-4 font-semibold whitespace-nowrap">Shortcut</th><th class="py-2.5 px-4 font-semibold">Fungsi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4 font-mono font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Ctrl + C</td><td class="py-2 px-4">Menyalin (Copy) sel atau data yang dipilih</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4 font-mono font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Ctrl + V</td><td class="py-2 px-4">Menempelkan (Paste) data yang disalin/dipotong</td></tr>
+              <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4 font-mono font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Ctrl + I</td><td class="py-2 px-4">Memiringkan teks (<em>Italic</em>)</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4 font-mono font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Ctrl + B</td><td class="py-2 px-4">Menebalkan teks (<em>Bold</em>)</td></tr>
+              <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4 font-mono font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Ctrl + Shift + V</td><td class="py-2 px-4"><em>Paste Values</em> (menempelkan nilai saja tanpa format/rumus; tersedia di Excel versi terbaru/365)</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4 font-mono font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Ctrl + Shift + L</td><td class="py-2 px-4">Mengaktifkan atau menonaktifkan <em>AutoFilter</em> pada tabel</td></tr>
+              <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4 font-mono font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Ctrl + Shift + End</td><td class="py-2 px-4">Memilih blok sel dari posisi aktif sampai sel terakhir yang berisi data</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4 font-mono font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Ctrl + Shift + Arah</td><td class="py-2 px-4">Memilih rentang data bersebelahan ke arah panah (atas/bawah/kiri/kanan)</td></tr>
+              <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4 font-mono font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Ctrl + Arah</td><td class="py-2 px-4">Melompat ke tepi blok data terakhir ke arah panah</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4 font-mono font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Ctrl + Page Up</td><td class="py-2 px-4">Berpindah ke <em>worksheet</em> (tab sheet) di sebelah kiri</td></tr>
+              <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4 font-mono font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Ctrl + Page Down</td><td class="py-2 px-4">Berpindah ke <em>worksheet</em> (tab sheet) di sebelah kanan</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4 font-mono font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Alt + H + M + C</td><td class="py-2 px-4">Menggabungkan sel dan menengahkan isi (<em>Merge &amp; Center</em>)</td></tr>
+              <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4 font-mono font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Alt + H + V + A</td><td class="py-2 px-4"><em>Paste Values</em> (menempelkan nilai saja lewat <em>Ribbon</em> Home)</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4 font-mono font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Alt + H + O + I</td><td class="py-2 px-4">Menyesuaikan lebar kolom otomatis agar pas dengan isi (<em>AutoFit Column Width</em>)</td></tr>
+              <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4 font-mono font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Alt + N + V + T</td><td class="py-2 px-4">Membuat <em>Pivot Table</em> dari tabel/rentang data aktif</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4 font-mono font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Alt + A + M</td><td class="py-2 px-4">Menghapus data duplikat (<em>Remove Duplicates</em>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/60 border-l-4 border-l-[#15ACF7] rounded-xl p-3.5 text-xs sm:text-sm text-slate-800 dark:text-slate-200 avoid-break">
+          <strong>Catatan Praktis:</strong> Kombinasi <code class="font-mono">Alt + ...</code> ditekan <strong>berurutan</strong> (bukan bersamaan), dan <code class="font-mono">Ctrl + Shift + V</code> bisa berbeda perilakunya di Excel versi lama.
+        </div>
+      </div>
+    </article>
+
+    <div class="no-print flex items-center justify-between gap-3 pt-2">
+      <a href="bab-4.html" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-[#15ACF7] text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 transition-colors">&larr; Bab 4: Lookup</a>
+      <a href="index.html#toc" class="px-4 py-2.5 rounded-xl bg-[#15ACF7] hover:bg-[#0C8AD1] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">Kembali ke Daftar Isi</a>
+    </div>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800 pt-5 pb-10 text-center space-y-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400 avoid-break">
+      <div class="font-semibold text-slate-700 dark:text-slate-300">&copy; 2026 Muhammad Muzany Mulyoutomo</div>
+      <div class="no-print text-[11px]">&middot; E-Book Panduan Excel Operasional &middot;</div>
+    </footer>
+  </main>
+</body>
+</html>

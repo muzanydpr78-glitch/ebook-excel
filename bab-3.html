@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bab 3: Pivot Table &amp; Value Field Settings - E-Book Excel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#F4F7FB] text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 font-sans antialiased">
+
+  <div class="no-print fixed top-0 left-0 w-full h-1 z-50 bg-transparent">
+    <div id="progressBar" class="h-full bg-gradient-to-r from-[#15ACF7] to-[#4AC0FF]"></div>
+  </div>
+
+  <header class="no-print sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 mt-1">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <a href="index.html" class="flex items-center gap-2 shrink-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-[#15ACF7] to-[#4AC0FF] flex items-center justify-center text-white font-bold shadow-sm text-xs sm:text-sm">mz</div>
+        <div class="hidden sm:block">
+          <div class="text-sm font-bold text-slate-900 dark:text-white leading-tight">E-Book Excel</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">Bab 3 &middot; Pivot Table</div>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 px-1 flex-1 justify-start md:justify-center">
+        <a href="bab-2.html" class="px-2.5 py-1.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-[#0C8AD1] dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition-colors">&larr; Bab 1</a>
+        <span class="px-2.5 py-1.5 rounded-full text-xs font-semibold bg-[#15ACF7]/15 text-[#0C8AD1] dark:text-[#4AC0FF] whitespace-nowrap">Bab 3</span>
+        <a href="bab-4.html" class="px-2.5 py-1.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-[#0C8AD1] dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition-colors">Bab 3 &rarr;</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="themeToggle" type="button" aria-label="Toggle Dark atau Light Mode" class="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" /></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" /></svg>
+        </button>
+        <button onclick="window.print()" type="button" class="flex items-center gap-1.5 px-3 py-2 sm:py-2.5 rounded-xl bg-[#15ACF7] hover:bg-[#0C8AD1] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" /><rect x="6" y="14" width="12" height="8" rx="1" /></svg>
+          <span class="hidden sm:inline">Cetak / PDF</span>
+          <span class="sm:hidden">PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-6">
+    <article id="bab2" class="space-y-6">
+      <div class="print-surface print-border bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 avoid-break">
+          <span class="inline-block px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950/60 text-[#0C8AD1] dark:text-[#4AC0FF] border border-sky-200 dark:border-sky-800 text-xs font-bold uppercase tracking-wider mb-2">Bab 2 &middot; Pivot Table</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Pivot Table &amp; Value Field Settings</h2>
+          <p class="print-muted text-sm text-slate-600 dark:text-slate-300 mt-1">
+            Meringkas ribuan baris data operasional secara instan dengan metode <em>drag-and-drop</em> tanpa rumus panjang.
+          </p>
+        </div>
+
+        <div class="space-y-2.5 avoid-break">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">3.1 Peran 4 Area Utama Pivot Table</h3>
+          <div class="table-wrap overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 print-border">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[480px]">
+              <thead>
+                <tr class="print-table-head bg-slate-900 text-white">
+                  <th class="py-2.5 px-4 font-semibold">Area Pivot Table</th><th class="py-2.5 px-4 font-semibold">Fungsi Utama</th><th class="py-2.5 px-4 font-semibold">Contoh Pemakaian</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4 font-mono font-bold text-[#0C8AD1] dark:text-[#4AC0FF]">FILTERS</td><td class="py-2 px-4">Menyaring seluruh tabel sebelum dihitung</td><td class="py-2 px-4"><code class="font-mono text-xs">WEEK = 48</code>, <code class="font-mono text-xs">DEPO = LMS-SUKOREJO</code></td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4 font-mono font-bold text-[#0C8AD1] dark:text-[#4AC0FF]">COLUMNS</td><td class="py-2 px-4">Memecah ringkasan ke arah horizontal</td><td class="py-2 px-4"><code class="font-mono text-xs">STATUS</code> (DONE / CANCEL)</td></tr>
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4 font-mono font-bold text-[#0C8AD1] dark:text-[#4AC0FF]">ROWS</td><td class="py-2 px-4">Mengelompokkan data ke arah vertikal</td><td class="py-2 px-4"><code class="font-mono text-xs">NAMA_SALES</code>, <code class="font-mono text-xs">NOPOL</code></td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4 font-mono font-bold text-[#0C8AD1] dark:text-[#4AC0FF]">VALUES</td><td class="py-2 px-4">Menentukan perhitungan angka di tiap irisan</td><td class="py-2 px-4">Sum of ACV, Count, Distinct Count</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800 avoid-break">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">3.2 Studi Kasus Pivot Table (Data Sumber &amp; Hasil)</h3>
+          <p class="print-muted text-xs sm:text-sm text-slate-600 dark:text-slate-300"><strong>Data Sumber Mentah:</strong></p>
+          <div class="table-wrap overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 print-border">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[460px]">
+              <thead>
+                <tr class="print-table-head bg-slate-800 text-white">
+                  <th class="py-2 px-4 font-semibold">NAMA_SALES</th><th class="py-2 px-4 font-semibold">NOPOL</th><th class="py-2 px-4 font-semibold text-center">WEEK</th><th class="py-2 px-4 font-semibold text-center">STATUS</th><th class="py-2 px-4 font-semibold text-right">ACV</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4">YUDIA CANVAS</td><td class="py-2 px-4 font-mono">L 8648 AK</td><td class="py-2 px-4 text-center font-mono">48</td><td class="py-2 px-4 text-center">DONE</td><td class="py-2 px-4 text-right font-mono">2.500</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4">YUDIA CANVAS</td><td class="py-2 px-4 font-mono">L 8648 AK</td><td class="py-2 px-4 text-center font-mono">48</td><td class="py-2 px-4 text-center">DONE</td><td class="py-2 px-4 text-right font-mono">1.500</td></tr>
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4">YUDIA CANVAS</td><td class="py-2 px-4 font-mono">L 8648 AK</td><td class="py-2 px-4 text-center font-mono">47</td><td class="py-2 px-4 text-center text-slate-400">CANCEL</td><td class="py-2 px-4 text-right font-mono text-slate-400">1.000</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4">ADI JUNAEDY</td><td class="py-2 px-4 font-mono">L 9550 BW</td><td class="py-2 px-4 text-center font-mono">48</td><td class="py-2 px-4 text-center">DONE</td><td class="py-2 px-4 text-right font-mono">3.000</td></tr>
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4">ADI JUNAEDY</td><td class="py-2 px-4 font-mono">L 9550 BW</td><td class="py-2 px-4 text-center font-mono">48</td><td class="py-2 px-4 text-center">DONE</td><td class="py-2 px-4 text-right font-mono">2.000</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><strong>Filters:</strong> WEEK = 48</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><strong>Rows:</strong> NAMA_SALES</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><strong>Columns:</strong> STATUS</span>
+            <span class="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/50 text-[#0C8AD1] dark:text-[#4AC0FF] border border-sky-200 dark:border-sky-800"><strong>Values:</strong> Sum of ACV</span>
+          </div>
+
+          <p class="print-muted text-xs sm:text-sm text-slate-600 dark:text-slate-300"><strong>Tabel Hasil Pivot Table (Filter: WEEK = 48):</strong></p>
+          <div class="table-wrap overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 print-border">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[420px]">
+              <thead>
+                <tr class="print-table-head bg-slate-900 text-white">
+                  <th class="py-2.5 px-4 font-semibold">Row Labels (NAMA_SALES)</th><th class="py-2.5 px-4 font-semibold text-right">DONE</th><th class="py-2.5 px-4 font-semibold text-right">CANCEL</th><th class="py-2.5 px-4 font-semibold text-right bg-[#15ACF7] text-white">Grand Total</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4">ADI JUNAEDY</td><td class="py-2 px-4 text-right font-mono">5.000</td><td class="py-2 px-4 text-right font-mono text-slate-400">&mdash;</td><td class="py-2 px-4 text-right font-mono font-semibold">5.000</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4">YUDIA CANVAS</td><td class="py-2 px-4 text-right font-mono">4.000</td><td class="py-2 px-4 text-right font-mono text-slate-400">&mdash;</td><td class="py-2 px-4 text-right font-mono font-semibold">4.000</td></tr>
+                <tr class="bg-sky-50/80 dark:bg-sky-950/40 font-bold"><td class="py-2.5 px-4">Grand Total</td><td class="py-2.5 px-4 text-right font-mono text-[#0C8AD1] dark:text-[#4AC0FF]">9.000</td><td class="py-2.5 px-4 text-right font-mono text-slate-400">&mdash;</td><td class="py-2.5 px-4 text-right font-mono text-base text-[#0C8AD1] dark:text-[#4AC0FF]">9.000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800 avoid-break">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">3.3 Value Field Settings (Summarize Values By)</h3>
+          <div class="table-wrap overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 print-border">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[520px]">
+              <thead>
+                <tr class="print-table-head bg-slate-800 text-white">
+                  <th class="py-2 px-4 font-semibold whitespace-nowrap">Setting</th><th class="py-2 px-4 font-semibold">Arti Perhitungan</th><th class="py-2 px-4 font-semibold">Catatan Penting</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4 font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Sum</td><td class="py-2 px-4">Menjumlahkan nilai numerik</td><td class="py-2 px-4">Default kolom angka (ACV, Qty)</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4 font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Count</td><td class="py-2 px-4">Menghitung jumlah baris/record</td><td class="py-2 px-4">Teks ikut terhitung; kosong diabaikan</td></tr>
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4 font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Distinct Count</td><td class="py-2 px-4">Menghitung nilai <strong>unik</strong> (tanpa duplikat)</td><td class="py-2 px-4">Centang <em>Add this data to the Data Model</em> saat buat Pivot</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4 font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Average</td><td class="py-2 px-4">Rata-rata aritmetika</td><td class="py-2 px-4">Bukan <em>weighted average</em></td></tr>
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4 font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Max / Min</td><td class="py-2 px-4">Nilai tertinggi / terendah</td><td class="py-2 px-4">Sensitif outlier; cek format jam/tanggal</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4 font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Product</td><td class="py-2 px-4">Mengalikan seluruh nilai</td><td class="py-2 px-4">Rawan overflow angka besar</td></tr>
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4 font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Count Numbers</td><td class="py-2 px-4">Menghitung sel angka saja</td><td class="py-2 px-4">Mengabaikan teks &amp; sel kosong</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4 font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">StdDev / StdDevp</td><td class="py-2 px-4">Simpangan baku (sampel / populasi)</td><td class="py-2 px-4">Mengukur konsistensi performa</td></tr>
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4 font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Var / Varp</td><td class="py-2 px-4">Varians (sampel / populasi)</td><td class="py-2 px-4">Analisis volatilitas data</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/60 border-l-4 border-l-[#15ACF7] rounded-xl p-3.5 text-xs sm:text-sm text-slate-800 dark:text-slate-200 space-y-2">
+            <div class="font-bold text-[#0C8AD1] dark:text-[#4AC0FF]">Show Values As (Tampilan Nilai Tanpa Rumus)</div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-800 font-mono text-xs">% of Grand Total</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-800 font-mono text-xs">% of Row / Column Total</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-800 font-mono text-xs">Running Total In</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="no-print flex items-center justify-between gap-3 pt-2">
+      <a href="bab-2.html" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-[#15ACF7] text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 transition-colors">&larr; Bab 2: Agregasi</a>
+      <a href="bab-4.html" class="px-4 py-2.5 rounded-xl bg-[#15ACF7] hover:bg-[#0C8AD1] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">Bab 4: Lookup &rarr;</a>
+    </div>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800 pt-5 pb-10 text-center space-y-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400 avoid-break">
+      <div class="font-semibold text-slate-700 dark:text-slate-300">&copy; 2026 Muhammad Muzany Mulyoutomo</div>
+      <div class="no-print text-[11px]">&middot; E-Book Panduan Excel Operasional &middot;</div>
+    </footer>
+  </main>
+</body>
+</html>

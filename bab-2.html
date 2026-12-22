@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bab 2: Fungsi Agregasi Bersyarat - E-Book Excel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#F4F7FB] text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 font-sans antialiased">
+
+  <div class="no-print fixed top-0 left-0 w-full h-1 z-50 bg-transparent">
+    <div id="progressBar" class="h-full bg-gradient-to-r from-[#15ACF7] to-[#4AC0FF]"></div>
+  </div>
+
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 dark:bg-[#15ACF7] text-white px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 text-xs sm:text-sm font-medium">
+    <svg class="w-4 h-4 text-[#4AC0FF] dark:text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+    <span>Rumus berhasil disalin ke clipboard!</span>
+  </div>
+
+  <header class="no-print sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 mt-1">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <a href="index.html" class="flex items-center gap-2 shrink-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-[#15ACF7] to-[#4AC0FF] flex items-center justify-center text-white font-bold shadow-sm text-xs sm:text-sm">mz</div>
+        <div class="hidden sm:block">
+          <div class="text-sm font-bold text-slate-900 dark:text-white leading-tight">E-Book Excel</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">Bab 2 &middot; Agregasi</div>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 px-1 flex-1 justify-start md:justify-center">
+        <a href="bab-1.html" class="px-2.5 py-1.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-[#0C8AD1] dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition-colors">&larr; Bab 1</a>
+        <span class="px-2.5 py-1.5 rounded-full text-xs font-semibold bg-[#15ACF7]/15 text-[#0C8AD1] dark:text-[#4AC0FF] whitespace-nowrap">Bab 2</span>
+        <a href="bab-3.html" class="px-2.5 py-1.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-[#0C8AD1] dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition-colors">Bab 3 &rarr;</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="themeToggle" type="button" aria-label="Toggle Dark atau Light Mode" class="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" /></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" /></svg>
+        </button>
+        <button onclick="window.print()" type="button" class="flex items-center gap-1.5 px-3 py-2 sm:py-2.5 rounded-xl bg-[#15ACF7] hover:bg-[#0C8AD1] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" /><rect x="6" y="14" width="12" height="8" rx="1" /></svg>
+          <span class="hidden sm:inline">Cetak / PDF</span>
+          <span class="sm:hidden">PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-6">
+    <article id="bab1" class="space-y-6">
+      <div class="print-surface print-border bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm avoid-break">
+        <span class="inline-block px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950/60 text-[#0C8AD1] dark:text-[#4AC0FF] border border-sky-200 dark:border-sky-800 text-xs font-bold uppercase tracking-wider mb-2">Bab 2 &middot; Fungsi Agregasi Bersyarat</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Ringkasan Cepat &amp; Agregasi Multi-Kriteria</h2>
+        <p class="print-muted text-sm text-slate-600 dark:text-slate-300 mt-2">
+          Gunakan fungsi agregasi bersyarat untuk meringkas data angka dari banyak baris menjadi satu nilai berdasarkan kriteria tertentu. Semua contoh menggunakan pemisah <strong>titik koma (<code class="font-mono">;</code>)</strong>.
+        </p>
+
+        <div class="table-wrap overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 print-border mt-4">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[540px]">
+            <thead>
+              <tr class="print-table-head bg-slate-900 text-white">
+                <th class="py-2.5 px-4 font-semibold whitespace-nowrap">Fungsi</th>
+                <th class="py-2.5 px-4 font-semibold">Kegunaan Utama</th>
+                <th class="py-2.5 px-4 font-semibold">Kelebihan</th>
+                <th class="py-2.5 px-4 font-semibold">Keterbatasan</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4 font-mono font-bold text-[#0C8AD1] dark:text-[#4AC0FF]">SUMPRODUCT</td><td class="py-2 px-4">Perkalian array + jumlah, OR lintas kolom, <code class="font-mono text-xs">MOD</code></td><td class="py-2 px-4">Fleksibel tanpa kolom bantu</td><td class="py-2 px-4">Lebih berat di data besar</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4 font-mono font-bold text-[#0C8AD1] dark:text-[#4AC0FF]">SUMIFS</td><td class="py-2 px-4">Penjumlahan multi-kriteria (AND)</td><td class="py-2 px-4">Cepat, rapi, mudah diaudit</td><td class="py-2 px-4">Tidak bisa kali 2 rentang langsung</td></tr>
+              <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4 font-mono font-bold text-[#0C8AD1] dark:text-[#4AC0FF]">COUNTIFS</td><td class="py-2 px-4">Menghitung frekuensi sesuai syarat</td><td class="py-2 px-4">Ringkas &amp; standar tim</td><td class="py-2 px-4">Butuh kolom bantu jam utk timestamp</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4 font-mono font-bold text-[#0C8AD1] dark:text-[#4AC0FF]">AVERAGEIFS</td><td class="py-2 px-4">Rata-rata bersyarat</td><td class="py-2 px-4">Otomatis abaikan sel kosong</td><td class="py-2 px-4">Bukan rata-rata tertimbang</td></tr>
+              <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4 font-mono font-bold text-[#0C8AD1] dark:text-[#4AC0FF]">MAXIFS</td><td class="py-2 px-4">Nilai maksimum bersyarat</td><td class="py-2 px-4">Langsung cari puncak filter</td><td class="py-2 px-4">Nama bukan MAXIF; Excel lama pakai array</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4 font-mono font-bold text-[#0C8AD1] dark:text-[#4AC0FF]">MINIFS</td><td class="py-2 px-4">Nilai minimum bersyarat</td><td class="py-2 px-4">Langsung cari nilai terendah</td><td class="py-2 px-4">Excel lama butuh array MIN(IF)</td></tr>
+              <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4 font-mono font-bold text-[#0C8AD1] dark:text-[#4AC0FF]">IF / IFS / AND / OR</td><td class="py-2 px-4">Logika bertingkat, klasifikasi status &amp; syarat gabungan</td><td class="py-2 px-4">Jelas untuk aturan bisnis (target, SLA, prioritas)</td><td class="py-2 px-4">Terlalu banyak sarang <code class="font-mono text-xs">IF</code> menyulitkan audit</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2.1 SUMPRODUCT + MOD -->
+      <div class="print-surface print-border bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-3 avoid-break">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">2.1 SUMPRODUCT (Termasuk Fungsi MOD)</h3>
+          <p class="print-muted text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+            Mengalikan elemen seletak pada rentang berukuran identik lalu menjumlahkannya. Tanda <strong><code class="font-mono text-[#0C8AD1] dark:text-[#4AC0FF]">--</code></strong> mengubah nilai logika <code class="font-mono">TRUE/FALSE</code> menjadi <code class="font-mono">1/0</code>.
+          </p>
+        </div>
+
+        <div class="space-y-2.5 avoid-break">
+          <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Kasus 2A: Total Omzet (Harga &times; Qty) Tanpa Kolom Bantu</h4>
+          <blockquote class="border-l-4 border-[#15ACF7] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+            <strong>Rumus :</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=SUMPRODUCT(array1; [array2]; [array3]; ...)</code>
+          </blockquote>
+          <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
+            <code class="font-mono text-xs sm:text-sm overflow-x-auto">=SUMPRODUCT(B2:B4; C2:C4)</code>
+            <button type="button" onclick="copyFormula(this)" data-formula="=SUMPRODUCT(B2:B4; C2:C4)" class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
+          </div>
+          <div class="table-wrap overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 print-border">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[460px]">
+              <thead>
+                <tr class="print-table-head bg-slate-800 text-white">
+                  <th class="py-2 px-4 font-semibold">Produk (A)</th><th class="py-2 px-4 font-semibold text-right">Harga (B)</th><th class="py-2 px-4 font-semibold text-right">Qty (C)</th><th class="py-2 px-4 font-semibold text-right">Perhitungan Internal</th><th class="py-2 px-4 font-semibold text-right bg-[#15ACF7] text-white">Hasil</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4">SKU A</td><td class="py-2 px-4 text-right font-mono">10.000</td><td class="py-2 px-4 text-right font-mono">3</td><td class="py-2 px-4 text-right font-mono text-slate-500">30.000</td><td rowspan="3" class="py-2 px-4 text-right align-middle font-mono font-extrabold text-base text-[#0C8AD1] dark:text-[#4AC0FF] bg-sky-50/70 dark:bg-sky-950/30">130.000</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4">SKU B</td><td class="py-2 px-4 text-right font-mono">25.000</td><td class="py-2 px-4 text-right font-mono">2</td><td class="py-2 px-4 text-right font-mono text-slate-500">50.000</td></tr>
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4">SKU C</td><td class="py-2 px-4 text-right font-mono">5.000</td><td class="py-2 px-4 text-right font-mono">10</td><td class="py-2 px-4 text-right font-mono text-slate-500">50.000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800 avoid-break">
+          <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Kasus 2B: SUMPRODUCT + MOD (Hitung Telat Check-in Asep dari Date+Time)</h4>
+          <p class="print-muted text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            <code class="font-mono">MOD(B2:B5; 1)</code> mengambil bagian <strong>jam saja</strong> dari timestamp penuh (<code class="font-mono">Date + Time</code>) dengan batas telat lewat pukul <code class="font-mono">08:00</code>.
+          </p>
+          <blockquote class="border-l-4 border-[#15ACF7] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+            <strong>Rumus :</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=SUMPRODUCT(--(kriteria1); --(MOD(number; divisor)&gt;batas_jam))</code>
+          </blockquote>
+          <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
+            <code class="font-mono text-xs sm:text-sm overflow-x-auto">=SUMPRODUCT(--(A2:A5="Asep"); --(MOD(B2:B5;1)&gt;TIME(8;0;0)))</code>
+            <button type="button" onclick="copyFormula(this)" data-formula='=SUMPRODUCT(--(A2:A5="Asep"); --(MOD(B2:B5;1)>TIME(8;0;0)))' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
+          </div>
+          <div class="table-wrap overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 print-border">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[500px]">
+              <thead>
+                <tr class="print-table-head bg-slate-800 text-white">
+                  <th class="py-2 px-4 font-semibold">Sales (A)</th><th class="py-2 px-4 font-semibold">Check-in (B)</th><th class="py-2 px-4 font-semibold text-center">MOD(B;1)</th><th class="py-2 px-4 font-semibold text-center">&gt; 08:00?</th><th class="py-2 px-4 font-semibold text-right bg-[#15ACF7] text-white">Hasil</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4">Asep</td><td class="py-2 px-4 font-mono">18/12/2026 07:55</td><td class="py-2 px-4 text-center font-mono">07:55</td><td class="py-2 px-4 text-center">Tidak (0)</td><td rowspan="4" class="py-2 px-4 text-right align-middle font-mono font-extrabold text-base text-[#0C8AD1] dark:text-[#4AC0FF] bg-sky-50/70 dark:bg-sky-950/30">2</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4 font-medium">Asep</td><td class="py-2 px-4 font-mono">18/12/2026 08:12</td><td class="py-2 px-4 text-center font-mono">08:12</td><td class="py-2 px-4 text-center font-semibold text-emerald-600 dark:text-emerald-400">Ya (1)</td></tr>
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4">Budi</td><td class="py-2 px-4 font-mono">18/12/2026 08:30</td><td class="py-2 px-4 text-center font-mono">08:30</td><td class="py-2 px-4 text-center text-slate-500">Ya (1)</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4 font-medium">Asep</td><td class="py-2 px-4 font-mono">18/12/2026 08:05</td><td class="py-2 px-4 text-center font-mono">08:05</td><td class="py-2 px-4 text-center font-semibold text-emerald-600 dark:text-emerald-400">Ya (1)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800 avoid-break">
+          <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Kasus 2C: SUMPRODUCT + MOD (Filter Minggu Genap)</h4>
+          <blockquote class="border-l-4 border-[#15ACF7] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+            <strong>Rumus :</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=SUMPRODUCT(--(MOD(number; 2)=0); array_nilai)</code>
+          </blockquote>
+          <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
+            <code class="font-mono text-xs sm:text-sm overflow-x-auto">=SUMPRODUCT(--(MOD(B2:B5;2)=0); C2:C5)</code>
+            <button type="button" onclick="copyFormula(this)" data-formula="=SUMPRODUCT(--(MOD(B2:B5;2)=0); C2:C5)" class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
+          </div>
+          <div class="table-wrap overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 print-border">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[460px]">
+              <thead>
+                <tr class="print-table-head bg-slate-800 text-white">
+                  <th class="py-2 px-4 font-semibold">Sales (A)</th><th class="py-2 px-4 font-semibold text-center">Week (B)</th><th class="py-2 px-4 font-semibold text-right">ACV (C)</th><th class="py-2 px-4 font-semibold text-center">MOD(B;2)=0</th><th class="py-2 px-4 font-semibold text-right bg-[#15ACF7] text-white">Hasil</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4">ANDRI TKO</td><td class="py-2 px-4 text-center font-mono">47</td><td class="py-2 px-4 text-right font-mono">1.000</td><td class="py-2 px-4 text-center">Tidak (0)</td><td rowspan="4" class="py-2 px-4 text-right align-middle font-mono font-extrabold text-base text-[#0C8AD1] dark:text-[#4AC0FF] bg-sky-50/70 dark:bg-sky-950/30">4.000</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4">ANDRI TKO</td><td class="py-2 px-4 text-center font-mono">48</td><td class="py-2 px-4 text-right font-mono">2.500</td><td class="py-2 px-4 text-center font-semibold text-emerald-600 dark:text-emerald-400">Ya (1)</td></tr>
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4">YUDIA CANVAS</td><td class="py-2 px-4 text-center font-mono">48</td><td class="py-2 px-4 text-right font-mono">1.500</td><td class="py-2 px-4 text-center font-semibold text-emerald-600 dark:text-emerald-400">Ya (1)</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4">YUDIA CANVAS</td><td class="py-2 px-4 text-center font-mono">49</td><td class="py-2 px-4 text-right font-mono">3.000</td><td class="py-2 px-4 text-center">Tidak (0)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.2 - 2.6 -->
+      <div class="print-surface print-border bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-6">
+        <div class="space-y-2.5 avoid-break">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">2.2 SUMIFS — Total ACV ANDRI TKO di WEEK 48</h3>
+          <blockquote class="border-l-4 border-[#15ACF7] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+            <strong>Rumus :</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=SUMIFS(sum_range; criteria_range1; criteria1; [criteria_range2; criteria2]; ...)</code>
+          </blockquote>
+          <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
+            <code class="font-mono text-xs sm:text-sm overflow-x-auto">=SUMIFS(C2:C5; A2:A5; "ANDRI TKO"; B2:B5; 48)</code>
+            <button type="button" onclick="copyFormula(this)" data-formula='=SUMIFS(C2:C5; A2:A5; "ANDRI TKO"; B2:B5; 48)' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
+          </div>
+          <div class="table-wrap overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 print-border">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[440px]">
+              <thead>
+                <tr class="print-table-head bg-slate-800 text-white">
+                  <th class="py-2 px-4 font-semibold">Sales (A)</th><th class="py-2 px-4 font-semibold text-center">Week (B)</th><th class="py-2 px-4 font-semibold text-right">ACV (C)</th><th class="py-2 px-4 font-semibold text-center">Lolos?</th><th class="py-2 px-4 font-semibold text-right bg-[#15ACF7] text-white">Hasil</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4">ANDRI TKO</td><td class="py-2 px-4 text-center font-mono">48</td><td class="py-2 px-4 text-right font-mono">2.500</td><td class="py-2 px-4 text-center font-semibold text-emerald-600 dark:text-emerald-400">Ya</td><td rowspan="4" class="py-2 px-4 text-right align-middle font-mono font-extrabold text-base text-[#0C8AD1] dark:text-[#4AC0FF] bg-sky-50/70 dark:bg-sky-950/30">4.500</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4">ANDRI TKO</td><td class="py-2 px-4 text-center font-mono">47</td><td class="py-2 px-4 text-right font-mono">1.000</td><td class="py-2 px-4 text-center">Tidak</td></tr>
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4">ANDRI TKO</td><td class="py-2 px-4 text-center font-mono">48</td><td class="py-2 px-4 text-right font-mono">2.000</td><td class="py-2 px-4 text-center font-semibold text-emerald-600 dark:text-emerald-400">Ya</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4">YUDIA CANVAS</td><td class="py-2 px-4 text-center font-mono">48</td><td class="py-2 px-4 text-right font-mono">1.500</td><td class="py-2 px-4 text-center">Tidak</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800 avoid-break">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">2.3 COUNTIFS — Frekuensi Kunjungan DONE Asep</h3>
+          <blockquote class="border-l-4 border-[#15ACF7] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+            <strong>Rumus :</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=COUNTIFS(criteria_range1; criteria1; [criteria_range2; criteria2]; ...)</code>
+          </blockquote>
+          <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
+            <code class="font-mono text-xs sm:text-sm overflow-x-auto">=COUNTIFS(A2:A5; "Asep"; B2:B5; "DONE")</code>
+            <button type="button" onclick="copyFormula(this)" data-formula='=COUNTIFS(A2:A5; "Asep"; B2:B5; "DONE")' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
+          </div>
+          <div class="table-wrap overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 print-border">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[400px]">
+              <thead>
+                <tr class="print-table-head bg-slate-800 text-white">
+                  <th class="py-2 px-4 font-semibold">Sales (A)</th><th class="py-2 px-4 font-semibold text-center">Status (B)</th><th class="py-2 px-4 font-semibold text-center">Lolos?</th><th class="py-2 px-4 font-semibold text-right bg-[#15ACF7] text-white">Hasil</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4">Asep</td><td class="py-2 px-4 text-center font-mono">DONE</td><td class="py-2 px-4 text-center font-semibold text-emerald-600 dark:text-emerald-400">Ya</td><td rowspan="4" class="py-2 px-4 text-right align-middle font-mono font-extrabold text-base text-[#0C8AD1] dark:text-[#4AC0FF] bg-sky-50/70 dark:bg-sky-950/30">2</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4">Asep</td><td class="py-2 px-4 text-center font-mono">CANCEL</td><td class="py-2 px-4 text-center">Tidak</td></tr>
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4">Asep</td><td class="py-2 px-4 text-center font-mono">DONE</td><td class="py-2 px-4 text-center font-semibold text-emerald-600 dark:text-emerald-400">Ya</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4">Budi</td><td class="py-2 px-4 text-center font-mono">DONE</td><td class="py-2 px-4 text-center">Tidak</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800 avoid-break">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">2.4 AVERAGEIFS — Rata-Rata ACV LMS-SUKOREJO di WEEK 48</h3>
+          <blockquote class="border-l-4 border-[#15ACF7] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+            <strong>Rumus :</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=AVERAGEIFS(average_range; criteria_range1; criteria1; [criteria_range2; criteria2]; ...)</code>
+          </blockquote>
+          <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
+            <code class="font-mono text-xs sm:text-sm overflow-x-auto">=AVERAGEIFS(C2:C5; A2:A5; "LMS-SUKOREJO"; B2:B5; 48)</code>
+            <button type="button" onclick="copyFormula(this)" data-formula='=AVERAGEIFS(C2:C5; A2:A5; "LMS-SUKOREJO"; B2:B5; 48)' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
+          </div>
+          <div class="table-wrap overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 print-border">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[440px]">
+              <thead>
+                <tr class="print-table-head bg-slate-800 text-white">
+                  <th class="py-2 px-4 font-semibold">Depo (A)</th><th class="py-2 px-4 font-semibold text-center">Week (B)</th><th class="py-2 px-4 font-semibold text-right">ACV (C)</th><th class="py-2 px-4 font-semibold text-center">Lolos?</th><th class="py-2 px-4 font-semibold text-right bg-[#15ACF7] text-white">Hasil</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4">LMS-SUKOREJO</td><td class="py-2 px-4 text-center font-mono">48</td><td class="py-2 px-4 text-right font-mono">2.000</td><td class="py-2 px-4 text-center font-semibold text-emerald-600 dark:text-emerald-400">Ya</td><td rowspan="4" class="py-2 px-4 text-right align-middle font-mono font-extrabold text-base text-[#0C8AD1] dark:text-[#4AC0FF] bg-sky-50/70 dark:bg-sky-950/30">3.000</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4">LMS-SUKOREJO</td><td class="py-2 px-4 text-center font-mono">48</td><td class="py-2 px-4 text-right font-mono">4.000</td><td class="py-2 px-4 text-center font-semibold text-emerald-600 dark:text-emerald-400">Ya</td></tr>
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4">LMS-SUKOREJO</td><td class="py-2 px-4 text-center font-mono">47</td><td class="py-2 px-4 text-right font-mono">9.000</td><td class="py-2 px-4 text-center">Tidak</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4">TIV</td><td class="py-2 px-4 text-center font-mono">48</td><td class="py-2 px-4 text-right font-mono">1.000</td><td class="py-2 px-4 text-center">Tidak</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800 avoid-break">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">2.5 MAXIFS &amp; MINIFS — YUDIA CANVAS di WEEK 48</h3>
+          <div class="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 border-l-4 border-l-amber-500 rounded-xl p-3.5 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+            <strong>Catatan Penulisan:</strong> Excel tidak punya fungsi bawaan <code class="font-mono font-bold">MAXIF</code>. Gunakan nama resminya <strong><code class="font-mono">MAXIFS</code></strong> (dengan huruf <strong>S</strong>).
+          </div>
+          <div class="grid grid-cols-1 gap-2">
+            <blockquote class="border-l-4 border-[#15ACF7] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+              <strong>Rumus MAXIFS:</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=MAXIFS(max_range; criteria_range1; criteria1; [criteria_range2; criteria2]; ...)</code>
+            </blockquote>
+            <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
+              <code class="font-mono text-xs sm:text-sm overflow-x-auto">=MAXIFS(C2:C5; A2:A5; "YUDIA CANVAS"; B2:B5; 48)</code>
+              <button type="button" onclick="copyFormula(this)" data-formula='=MAXIFS(C2:C5; A2:A5; "YUDIA CANVAS"; B2:B5; 48)' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
+            </div>
+            <blockquote class="border-l-4 border-[#4AC0FF] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic mt-1">
+              <strong>Rumus MINIFS:</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=MINIFS(min_range; criteria_range1; criteria1; [criteria_range2; criteria2]; ...)</code>
+            </blockquote>
+            <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#4AC0FF] rounded-xl px-4 py-2.5">
+              <code class="font-mono text-xs sm:text-sm overflow-x-auto">=MINIFS(C2:C5; A2:A5; "YUDIA CANVAS"; B2:B5; 48)</code>
+              <button type="button" onclick="copyFormula(this)" data-formula='=MINIFS(C2:C5; A2:A5; "YUDIA CANVAS"; B2:B5; 48)' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
+            </div>
+          </div>
+          <div class="table-wrap overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 print-border">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[480px]">
+              <thead>
+                <tr class="print-table-head bg-slate-800 text-white">
+                  <th class="py-2 px-4 font-semibold">Sales (A)</th><th class="py-2 px-4 font-semibold text-center">Week (B)</th><th class="py-2 px-4 font-semibold text-right">ACV (C)</th><th class="py-2 px-4 font-semibold text-center">Lolos?</th><th class="py-2 px-4 font-semibold text-right bg-[#15ACF7] text-white">MAXIFS</th><th class="py-2 px-4 font-semibold text-right bg-[#0C8AD1] text-white">MINIFS</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4">YUDIA CANVAS</td><td class="py-2 px-4 text-center font-mono">48</td><td class="py-2 px-4 text-right font-mono font-semibold">3.200</td><td class="py-2 px-4 text-center font-semibold text-emerald-600 dark:text-emerald-400">Ya</td><td rowspan="4" class="py-2 px-4 text-right align-middle font-mono font-extrabold text-base text-[#0C8AD1] dark:text-[#4AC0FF] bg-sky-50/70 dark:bg-sky-950/30">5.800</td><td rowspan="4" class="py-2 px-4 text-right align-middle font-mono font-extrabold text-base text-[#0C8AD1] dark:text-[#4AC0FF] bg-sky-100/60 dark:bg-sky-950/50">3.200</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4">YUDIA CANVAS</td><td class="py-2 px-4 text-center font-mono">48</td><td class="py-2 px-4 text-right font-mono font-semibold">5.800</td><td class="py-2 px-4 text-center font-semibold text-emerald-600 dark:text-emerald-400">Ya</td></tr>
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4">YUDIA CANVAS</td><td class="py-2 px-4 text-center font-mono">49</td><td class="py-2 px-4 text-right font-mono">9.500</td><td class="py-2 px-4 text-center">Tidak</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4">ANDRI TKO</td><td class="py-2 px-4 text-center font-mono">48</td><td class="py-2 px-4 text-right font-mono">7.000</td><td class="py-2 px-4 text-center">Tidak</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2.6 FUNGSI LOGIKA & BERTINGKAT (IF, IFS, IF AND, IF OR) -->
+        <div class="space-y-4 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <div class="avoid-break">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">2.6 Fungsi Logika &amp; Bertingkat: IF, IFS, IF + AND, IF + OR</h3>
+            <p class="print-muted text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+              Digunakan untuk membuat klasifikasi baris otomatis (target capaian, status pengiriman, dan prioritas evaluasi) berdasarkan 1 syarat, banyak syarat bertingkat, atau gabungan logika <code class="font-mono">AND</code> / <code class="font-mono">OR</code>.
+            </p>
+          </div>
+
+          <div class="space-y-2 avoid-break">
+            <h4 class="text-sm font-bold text-slate-900 dark:text-white">A. Nested IF (IF Bertingkat)</h4>
+            <blockquote class="border-l-4 border-[#15ACF7] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+              <strong>Rumus :</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=IF(kondisi1; hasil1; IF(kondisi2; hasil2; hasil_default))</code>
+            </blockquote>
+            <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
+              <code class="font-mono text-xs sm:text-sm overflow-x-auto">=IF(C2&gt;=5000;"Tercapai";IF(C2&gt;=3000;"Hampir";"Kurang"))</code>
+              <button type="button" onclick="copyFormula(this)" data-formula='=IF(C2>=5000;"Tercapai";IF(C2>=3000;"Hampir";"Kurang"))' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
+            </div>
+          </div>
+
+          <div class="space-y-2 avoid-break">
+            <h4 class="text-sm font-bold text-slate-900 dark:text-white">B. IFS (Multi-Kondisi Lebih Rapi — Excel 2019 / 365+)</h4>
+            <blockquote class="border-l-4 border-[#4AC0FF] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+              <strong>Rumus :</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=IFS(kondisi1; hasil1; kondisi2; hasil2; TRUE; hasil_default)</code>
+            </blockquote>
+            <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#4AC0FF] rounded-xl px-4 py-2.5">
+              <code class="font-mono text-xs sm:text-sm overflow-x-auto">=IFS(C2&gt;=5000;"Tercapai";C2&gt;=3000;"Hampir";TRUE;"Kurang")</code>
+              <button type="button" onclick="copyFormula(this)" data-formula='=IFS(C2>=5000;"Tercapai";C2>=3000;"Hampir";TRUE;"Kurang")' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
+            </div>
+          </div>
+
+          <div class="space-y-2 avoid-break">
+            <h4 class="text-sm font-bold text-slate-900 dark:text-white">C. IF + AND (Semua Syarat Harus Benar)</h4>
+            <blockquote class="border-l-4 border-[#15ACF7] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+              <strong>Rumus :</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=IF(AND(kondisi1; kondisi2); hasil_benar; hasil_salah)</code>
+            </blockquote>
+            <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#15ACF7] rounded-xl px-4 py-2.5">
+              <code class="font-mono text-xs sm:text-sm overflow-x-auto">=IF(AND(B2="DONE";C2&gt;=5000);"Bonus";IF(B2="CANCEL";"Batal";"Normal"))</code>
+              <button type="button" onclick="copyFormula(this)" data-formula='=IF(AND(B2="DONE";C2>=5000);"Bonus";IF(B2="CANCEL";"Batal";"Normal"))' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
+            </div>
+          </div>
+
+          <div class="space-y-2 avoid-break">
+            <h4 class="text-sm font-bold text-slate-900 dark:text-white">D. IF + OR (Salah Satu Syarat Cukup Benar)</h4>
+            <blockquote class="border-l-4 border-[#4AC0FF] bg-sky-50/70 dark:bg-slate-800/60 px-4 py-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-200 italic">
+              <strong>Rumus :</strong> <code class="font-mono not-italic text-[#0C8AD1] dark:text-[#4AC0FF]">=IF(OR(kondisi1; kondisi2); hasil_benar; hasil_salah)</code>
+            </blockquote>
+            <div class="print-formula-box flex items-center justify-between gap-3 bg-slate-900 dark:bg-slate-950 text-sky-200 border border-slate-700 border-l-4 border-l-[#4AC0FF] rounded-xl px-4 py-2.5">
+              <code class="font-mono text-xs sm:text-sm overflow-x-auto">=IF(OR(B2="CANCEL";C2&lt;2000);"Cek Ulang";"Aman")</code>
+              <button type="button" onclick="copyFormula(this)" data-formula='=IF(OR(B2="CANCEL";C2<2000);"Cek Ulang";"Aman")' class="no-print shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-[#15ACF7] text-white transition-colors">Salin</button>
+            </div>
+          </div>
+
+          <div class="table-wrap overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 print-border avoid-break">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[640px]">
+              <thead>
+                <tr class="print-table-head bg-slate-800 text-white">
+                  <th class="py-2 px-4 font-semibold">Sales (A)</th>
+                  <th class="py-2 px-4 font-semibold text-center">Status (B)</th>
+                  <th class="py-2 px-4 font-semibold text-right">ACV (C)</th>
+                  <th class="py-2 px-4 font-semibold bg-[#15ACF7] text-white">IF / IFS</th>
+                  <th class="py-2 px-4 font-semibold bg-[#0C8AD1] text-white">IF + AND</th>
+                  <th class="py-2 px-4 font-semibold bg-slate-700 text-white">IF + OR</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4">ANDRI TKO</td><td class="py-2 px-4 text-center font-mono">DONE</td><td class="py-2 px-4 text-right font-mono">5.800</td><td class="py-2 px-4 font-semibold text-emerald-600 dark:text-emerald-400">Tercapai</td><td class="py-2 px-4 font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Bonus</td><td class="py-2 px-4">Aman</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4">YUDIA CANVAS</td><td class="py-2 px-4 text-center font-mono">DONE</td><td class="py-2 px-4 text-right font-mono">3.500</td><td class="py-2 px-4 font-semibold text-amber-600 dark:text-amber-400">Hampir</td><td class="py-2 px-4">Normal</td><td class="py-2 px-4">Aman</td></tr>
+                <tr class="bg-white dark:bg-slate-900"><td class="py-2 px-4">ADI JUNAEDY</td><td class="py-2 px-4 text-center font-mono">CANCEL</td><td class="py-2 px-4 text-right font-mono">4.200</td><td class="py-2 px-4 font-semibold text-amber-600 dark:text-amber-400">Hampir</td><td class="py-2 px-4 text-rose-600 dark:text-rose-400">Batal</td><td class="py-2 px-4 font-semibold text-rose-600 dark:text-rose-400">Cek Ulang</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="py-2 px-4">BASUKI</td><td class="py-2 px-4 text-center font-mono">DONE</td><td class="py-2 px-4 text-right font-mono">1.500</td><td class="py-2 px-4 font-semibold text-rose-600 dark:text-rose-400">Kurang</td><td class="py-2 px-4">Normal</td><td class="py-2 px-4 font-semibold text-rose-600 dark:text-rose-400">Cek Ulang</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Navigasi Antar Bab -->
+    <div class="no-print flex items-center justify-between gap-3 pt-2">
+      <a href="bab-1.html" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-[#15ACF7] text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 transition-colors">&larr; Bab 1: Rumus Basic</a>
+      <a href="bab-3.html" class="px-4 py-2.5 rounded-xl bg-[#15ACF7] hover:bg-[#0C8AD1] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">Bab 3: Pivot Table &rarr;</a>
+    </div>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800 pt-5 pb-10 text-center space-y-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400 avoid-break">
+      <div class="font-semibold text-slate-700 dark:text-slate-300">&copy; 2026 Muhammad Muzany Mulyoutomo</div>
+      <div class="no-print text-[11px]">&middot; E-Book Panduan Excel Operasional &middot;</div>
+    </footer>
+  </main>
+</body>
+</html>
