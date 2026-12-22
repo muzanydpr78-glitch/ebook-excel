@@ -1,103 +1,123 @@
-// Konfigurasi Tailwind
+// Tailwind Configuration (harus dimuat tepat setelah cdn.tailwindcss.com)
 tailwind.config = {
   darkMode: 'class',
   theme: {
     extend: {
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-      },
-      colors: {
-        brand: {
-          DEFAULT: '#15ACF7',
-          light: '#4AC0FF',
-          dark: '#0C8AD1',
-          soft: '#EBF8FF',
-        }
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
       }
     }
   }
 };
 
-document.addEventListener('DOMContentLoaded', () => {
-  // Reading progress bar on scroll
-  const progressBar = document.getElementById('progressBar');
-  if (progressBar) {
-    window.addEventListener('scroll', () => {
-      const h = document.documentElement;
-      const maxScroll = Math.max(1, h.scrollHeight - h.clientHeight);
-      const pct = (h.scrollTop / maxScroll) * 100;
-      progressBar.style.width = pct + '%';
-    });
-  }
-
-  // Dark / Light Mode toggle with safe localStorage
-  const themeToggle = document.getElementById('themeToggle');
-  const htmlEl = document.documentElement;
-
+// Terapkan tema tersimpan lebih awal agar tidak terjadi flash (FOUC)
+(function initThemeEarly() {
   try {
-    const savedTheme = localStorage.getItem('ebookExcelTheme');
-    if (savedTheme === 'dark') {
-      htmlEl.classList.add('dark');
-    } else if (savedTheme === 'light') {
-      htmlEl.classList.remove('dark');
+    const saved = localStorage.getItem('ebook-excel-theme');
+    if (saved === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else if (saved === 'light') {
+      document.documentElement.classList.remove('dark');
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.classList.add('dark');
     }
-  } catch (e) {
-    // Ignore storage restrictions
+  } catch (err) {
+    // Abaikan jika localStorage tidak tersedia
   }
+})();
 
+// Global helper untuk tombol "Salin" pada kotak rumus
+let toastTimer = null;
+
+function showToast(message = 'Rumus berhasil disalin ke clipboard!') {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+
+  const textEl = toast.querySelector('span');
+  if (textEl) textEl.textContent = message;
+
+  toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+  toast.classList.add('translate-y-0', 'opacity-100');
+
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+    toast.classList.remove('translate-y-0', 'opacity-100');
+  }, 2200);
+}
+
+function fallbackCopy(text) {
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.top = '-9999px';
+  document.body.appendChild(textarea);
+  textarea.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch (e) {
+    ok = false;
+  }
+  document.body.removeChild(textarea);
+  return ok;
+}
+
+window.copyFormula = function (btn) {
+  if (!btn) return;
+  const formula = btn.getAttribute('data-formula') || '';
+  if (!formula) return;
+
+  const onSuccess = () => {
+    const original = btn.textContent;
+    btn.textContent = 'Tersalin!';
+    btn.classList.add('bg-emerald-500', 'hover:bg-emerald-500');
+    btn.classList.remove('bg-white/10');
+    showToast('Rumus berhasil disalin ke clipboard!');
+
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.classList.remove('bg-emerald-500', 'hover:bg-emerald-500');
+      btn.classList.add('bg-white/10');
+    }, 1500);
+  };
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(formula).then(onSuccess).catch(() => {
+      if (fallbackCopy(formula)) onSuccess();
+    });
+  } else {
+    if (fallbackCopy(formula)) onSuccess();
+  }
+};
+
+// Inisialisasi UI setelah DOM siap
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Toggle Dark / Light Mode
+  const themeToggle = document.getElementById('themeToggle');
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
-      htmlEl.classList.toggle('dark');
+      const isDark = document.documentElement.classList.toggle('dark');
       try {
-        localStorage.setItem('ebookExcelTheme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
-      } catch (e) {
-        // Ignore storage restrictions
+        localStorage.setItem('ebook-excel-theme', isDark ? 'dark' : 'light');
+      } catch (err) {
+        // Abaikan jika localStorage diblokir
       }
     });
   }
-});
 
-// Copy formula helper
-let toastTimer = null;
-function showToast() {
-  const toast = document.getElementById('toast');
-  if (!toast) return;
-  toast.classList.remove('translate-y-20', 'opacity-0');
-  toast.classList.add('translate-y-0', 'opacity-100');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    toast.classList.add('translate-y-20', 'opacity-0');
-    toast.classList.remove('translate-y-0', 'opacity-100');
-  }, 2000);
-}
-
-function copyFormula(button) {
-  const formula = button.getAttribute('data-formula');
-  if (!formula) return;
-
-  const tempInput = document.createElement('textarea');
-  tempInput.value = formula;
-  tempInput.style.position = 'fixed';
-  tempInput.style.left = '-9999px';
-  tempInput.style.top = '0';
-  document.body.appendChild(tempInput);
-  tempInput.focus();
-  tempInput.select();
-
-  try {
-    document.execCommand('copy');
-    const originalText = button.textContent;
-    button.textContent = 'Tersalin!';
-    button.classList.add('bg-emerald-600');
-    showToast();
-    setTimeout(() => {
-      button.textContent = originalText;
-      button.classList.remove('bg-emerald-600');
-    }, 1400);
-  } catch (err) {
-    console.error('Gagal menyalin rumus:', err);
-  } finally {
-    document.body.removeChild(tempInput);
+  // 2. Reading Progress Bar
+  const progressBar = document.getElementById('progressBar');
+  if (progressBar) {
+    const updateProgress = () => {
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      progressBar.style.width = `${Math.min(100, Math.max(0, scrolled))}%`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    updateProgress();
   }
-}
+});
