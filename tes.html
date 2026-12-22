@@ -96,33 +96,40 @@
     <!-- Panel Hasil -->
     <section id="resultSection" class="hidden space-y-6">
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-bold uppercase tracking-wider mb-1">Hasil Evaluasi</span>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white" id="resultTitle">Skor Kamu</h2>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button
-              type="button"
-              id="downloadBtn"
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#15ACF7] hover:bg-[#0C8AD1] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" /></svg>
-              Unduh Hasil (PNG)
-            </button>
-            <button
-              type="button"
-              id="retryBtn"
-              class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold transition-colors"
-            >
-              Ganti Mode / Ulangi
-            </button>
-          </div>
-        </div>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+  <div class="space-y-1 min-w-0">
+    <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-bold uppercase tracking-wider">Hasil Evaluasi</span>
+    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug" id="resultTitle">Skor Kamu</h2>
+  </div>
+</div>
 
-        <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-950">
-          <canvas id="resultCanvas" width="1200" height="720" class="w-full h-auto block"></canvas>
-        </div>
+<div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-950">
+  <canvas id="resultCanvas" width="1200" height="760" class="w-full h-auto block"></canvas>
+</div>
+
+<!-- Action bar sejajar tepat di bawah kartu PNG -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
+  <p class="text-xs text-slate-500 dark:text-slate-400">
+    Kartu hasil siap disimpan sebagai gambar PNG atau dipakai untuk latihan mode lain.
+  </p>
+  <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+    <button
+      type="button"
+      id="retryBtn"
+      class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 transition-colors whitespace-nowrap"
+    >
+      Ganti Mode / Ulangi
+    </button>
+    <button
+      type="button"
+      id="downloadBtn"
+      class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#15ACF7] hover:bg-[#0C8AD1] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors whitespace-nowrap"
+    >
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" /></svg>
+      Unduh Hasil (PNG)
+    </button>
+  </div>
+</div>
 
         <div class="pt-2 space-y-3">
           <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Rincian Jawaban &amp; Pembahasan</h3>
@@ -148,30 +155,38 @@
       mix_advance: { label: 'Campuran Advance', desc: '10 soal jebakan & kombinasi', count: 10 }
     };
 
+    const BAB_TITLES = {
+      'Bab 1': 'Rumus Basic Excel',
+      'Bab 2': 'Agregasi Bersyarat & Logika',
+      'Bab 3': 'Pivot Table & Value Field Settings',
+      'Bab 4': 'Lookup & Multi-Kriteria',
+      'Bab 5': 'Shortcut Excel'
+    };
+
     const BANK_BY_BAB = {
       bab1: [
         { type: 'mcq', bab: 'Bab 1 · Basic', level: 'basic', q: 'Fungsi mana yang menjumlahkan seluruh angka di B2:B10?', options: ['=COUNT(B2:B10)', '=SUM(B2:B10)', '=COUNTA(B2:B10)', '=AVERAGE(B2:B10)'], answer: 1, explain: 'SUM menjumlahkan nilai numerik.' },
-        { type: 'formula', bab: 'Bab 1 · Basic', level: 'basic', q: 'Tulis rumus untuk menjumlahkan sel B2 sampai B5 (pakai ;).', accept: ['=SUM(B2:B5)'], hint: '=FUNGSI(...', explain: 'Gunakan =SUM(B2:B5).' },
+        { type: 'formula', bab: 'Bab 1 · Basic', level: 'basic', q: 'Tulis rumus untuk menjumlahkan sel B2 sampai B5 (pakai ;).', accept: ['=SUM(B2:B5)'], explain: 'Gunakan =SUM(B2:B5).' },
         { type: 'mcq', bab: 'Bab 1 · Basic', level: 'basic', q: 'Perbedaan utama COUNT dan COUNTA adalah...', options: ['COUNT hitung teks, COUNTA hitung angka', 'COUNT hitung angka saja, COUNTA hitung semua sel tidak kosong', 'Keduanya mengabaikan tanggal', 'COUNTA hanya untuk baris'], answer: 1, explain: 'COUNT khusus angka; COUNTA semua isi non-kosong.' },
-        { type: 'formula', bab: 'Bab 1 · Basic', level: 'basic', q: 'Tulis rumus menghitung jumlah sel berisi angka di B2:B20.', accept: ['=COUNT(B2:B20)'], hint: '=FUNGSI(...', explain: 'Gunakan =COUNT(B2:B20).' },
-        { type: 'formula', bab: 'Bab 1 · Basic', level: 'basic', q: 'Tulis rumus mencari nilai tertinggi di rentang C2:C50.', accept: ['=MAX(C2:C50)'], hint: '=FUNGSI(...', explain: 'Gunakan =MAX(C2:C50).' },
-        { type: 'formula', bab: 'Bab 1 · Basic', level: 'basic', q: 'Tulis rumus mencari nilai terendah di rentang C2:C50.', accept: ['=MIN(C2:C50)'], hint: '=FUNGSI(...)', explain: 'Gunakan =MIN(C2:C50).' },
-        { type: 'formula', bab: 'Bab 1 · Basic', level: 'basic', q: 'Tulis rumus mengambil angka tanggal (1–31) dari sel A2.', accept: ['=DAY(A2)'], hint: '=FUNGSI(...)', explain: 'Gunakan =DAY(A2).' },
-        { type: 'formula', bab: 'Bab 1 · Basic', level: 'advance', q: 'Tulis rumus mengubah tanggal di A2 menjadi nama hari lengkap (Saturday).', accept: ['=TEXT(A2;"dddd")'], hint: '=FUNGSI(...', explain: 'Format "dddd" menampilkan nama hari lengkap.' },
-        { type: 'formula', bab: 'Bab 1 · Basic', level: 'advance', q: 'Tulis rumus mengubah tanggal di A2 menjadi singkatan bulan 3 huruf (Dec).', accept: ['=TEXT(A2;"mmm")'], hint: '=FUNGSI(...', explain: 'Format "mmm" menampilkan singkatan bulan.' },
-        { type: 'formula', bab: 'Bab 1 · Basic', level: 'advance', q: 'A2 berisi LIVIA-BONDOWOSO / SWS-GRESIK. Tulis rumus LEFT dinamis sebelum tanda "-" sehingga hasilnya LIVIA & SWS.', accept: ['=LEFT(A2;FIND("-";A2)-1)', '=IFERROR(LEFT(A2;FIND("-";A2)-1);A2)'], hint: '=FUNGSI(...', explain: 'FIND("-")-1 mengambil panjang tepat sebelum tanda "-".' }
+        { type: 'formula', bab: 'Bab 1 · Basic', level: 'basic', q: 'Tulis rumus menghitung jumlah sel berisi angka di B2:B20.', accept: ['=COUNT(B2:B20)'], explain: 'Gunakan =COUNT(B2:B20).' },
+        { type: 'formula', bab: 'Bab 1 · Basic', level: 'basic', q: 'Tulis rumus mencari nilai tertinggi di rentang C2:C50.', accept: ['=MAX(C2:C50)'], explain: 'Gunakan =MAX(C2:C50).' },
+        { type: 'formula', bab: 'Bab 1 · Basic', level: 'basic', q: 'Tulis rumus mencari nilai terendah di rentang C2:C50.', accept: ['=MIN(C2:C50)'], explain: 'Gunakan =MIN(C2:C50).' },
+        { type: 'formula', bab: 'Bab 1 · Basic', level: 'basic', q: 'Tulis rumus mengambil angka tanggal (1–31) dari sel A2.', accept: ['=DAY(A2)'], explain: 'Gunakan =DAY(A2).' },
+        { type: 'formula', bab: 'Bab 1 · Basic', level: 'advance', q: 'Tulis rumus mengubah tanggal di A2 menjadi nama hari lengkap (dddd).', accept: ['=TEXT(A2;"dddd")'], explain: 'Format "dddd" menampilkan nama hari lengkap.' },
+        { type: 'formula', bab: 'Bab 1 · Basic', level: 'advance', q: 'Tulis rumus mengubah tanggal di A2 menjadi singkatan bulan 3 huruf (mmm).', accept: ['=TEXT(A2;"mmm")'], explain: 'Format "mmm" menampilkan singkatan bulan.' },
+        { type: 'formula', bab: 'Bab 1 · Basic', level: 'advance', q: 'A2 berisi LIVIA-BONDOWOSO / SWS-GRESIK. Tulis rumus LEFT dinamis sebelum tanda "-".', accept: ['=LEFT(A2;FIND("-";A2)-1)', '=IFERROR(LEFT(A2;FIND("-";A2)-1);A2)'], explain: 'FIND("-")-1 mengambil panjang tepat sebelum tanda "-".' }
       ],
       bab2: [
         { type: 'mcq', bab: 'Bab 2 · Agregasi', level: 'basic', q: 'Fungsi yang tepat untuk menjumlahkan ACV dengan 2 kriteria AND (Sales & Week) adalah...', options: ['=SUMIF(...)', '=SUMIFS(...)', '=COUNTIFS(...)', '=MOD(...)'], answer: 1, explain: 'SUMIFS mendukung multi-kriteria AND.' },
-        { type: 'formula', bab: 'Bab 2 · Agregasi', level: 'basic', q: 'Jumlahkan C2:C5 jika A2:A5="ANDRI TKO" dan B2:B5=48.', accept: ['=SUMIFS(C2:C5;A2:A5;"ANDRI TKO";B2:B5;48)'], hint: '=FUNGSI(...', explain: 'Urutan SUMIFS: sum_range lalu pasangan kriteria.' },
-        { type: 'formula', bab: 'Bab 2 · Agregasi', level: 'basic', q: 'Hitung frekuensi A2:A5="Asep" dan B2:B5="DONE".', accept: ['=COUNTIFS(A2:A5;"Asep";B2:B5;"DONE")'], hint: '=FUNGSI(...', explain: 'Gunakan COUNTIFS dengan 2 pasangan kriteria.' },
-        { type: 'formula', bab: 'Bab 2 · Agregasi', level: 'basic', q: 'Hitung rata-rata C2:C5 untuk A2:A5="LMS-SUKOREJO" dan Week 48.', accept: ['=AVERAGEIFS(C2:C5;A2:A5;"LMS-SUKOREJO";B2:B5;48)'], hint: '=FUNGSI(...', explain: 'Gunakan AVERAGEIFS.' },
-        { type: 'formula', bab: 'Bab 2 · Agregasi', level: 'basic', q: 'Cari nilai maksimum C2:C5 untuk A2:A5="YUDIA CANVAS" dan Week 48.', accept: ['=MAXIFS(C2:C5;A2:A5;"YUDIA CANVAS";B2:B5;48)'], hint: '=FUNGSI(...', explain: 'Gunakan MAXIFS.' },
-        { type: 'formula', bab: 'Bab 2 · Agregasi', level: 'basic', q: 'Cari nilai minimum C2:C5 untuk A2:A5="YUDIA CANVAS" dan Week 48.', accept: ['=MINIFS(C2:C5;A2:A5;"YUDIA CANVAS";B2:B5;48)'], hint: '=FUNGSI(...', explain: 'Gunakan MINIFS.' },
-        { type: 'formula', bab: 'Bab 2 · Agregasi', level: 'advance', q: 'Kalikan Harga (B2:B4) dengan Qty (C2:C4) lalu jumlahkan tanpa kolom bantu.', accept: ['=SUMPRODUCT(B2:B4;C2:C4)'], hint: '=FUNGSI(...', explain: 'Gunakan SUMPRODUCT(B2:B4;C2:C4).' },
-        { type: 'formula', bab: 'Bab 2 · Agregasi', level: 'advance', q: 'Hitung telat Asep (A2:A5) dari timestamp B2:B5 lewat 08:00 pakai SUMPRODUCT + MOD.', accept: ['=SUMPRODUCT(--(A2:A5="Asep");--(MOD(B2:B5;1)>TIME(8;0;0)))'], hint: '=FUNGSI(...', explain: 'MOD(B2:B5;1) mengambil bagian jam dari Date+Time.' },
-        { type: 'formula', bab: 'Bab 2 · Logika', level: 'advance', q: 'IF + AND: jika B2="DONE" dan C2>=5000 hasil "Bonus", selain itu "Normal".', accept: ['=IF(AND(B2="DONE";C2>=5000);"Bonus";"Normal")'], hint: '=FUNGSI(...', explain: 'AND memastikan dua syarat terpenuhi.' },
-        { type: 'formula', bab: 'Bab 2 · Logika', level: 'advance', q: 'IF + OR: jika B2="CANCEL" atau C2<2000 hasil "Cek Ulang", selain itu "Aman".', accept: ['=IF(OR(B2="CANCEL";C2<2000);"Cek Ulang";"Aman")'], hint: '=FUNGSI(...', explain: 'OR cukup salah satu syarat benar.' }
+        { type: 'formula', bab: 'Bab 2 · Agregasi', level: 'basic', q: 'Jumlahkan C2:C5 jika A2:A5="ANDRI TKO" dan B2:B5=48.', accept: ['=SUMIFS(C2:C5;A2:A5;"ANDRI TKO";B2:B5;48)'], explain: 'Urutan SUMIFS: sum_range lalu pasangan kriteria.' },
+        { type: 'formula', bab: 'Bab 2 · Agregasi', level: 'basic', q: 'Hitung frekuensi A2:A5="Asep" dan B2:B5="DONE".', accept: ['=COUNTIFS(A2:A5;"Asep";B2:B5;"DONE")'], explain: 'Gunakan COUNTIFS dengan 2 pasangan kriteria.' },
+        { type: 'formula', bab: 'Bab 2 · Agregasi', level: 'basic', q: 'Hitung rata-rata C2:C5 untuk A2:A5="LMS-SUKOREJO" dan B2:B5=48.', accept: ['=AVERAGEIFS(C2:C5;A2:A5;"LMS-SUKOREJO";B2:B5;48)'], explain: 'Gunakan AVERAGEIFS.' },
+        { type: 'formula', bab: 'Bab 2 · Agregasi', level: 'basic', q: 'Cari nilai maksimum C2:C5 untuk A2:A5="YUDIA CANVAS" dan B2:B5=48.', accept: ['=MAXIFS(C2:C5;A2:A5;"YUDIA CANVAS";B2:B5;48)'], explain: 'Gunakan MAXIFS.' },
+        { type: 'formula', bab: 'Bab 2 · Agregasi', level: 'basic', q: 'Cari nilai minimum C2:C5 untuk A2:A5="YUDIA CANVAS" dan B2:B5=48.', accept: ['=MINIFS(C2:C5;A2:A5;"YUDIA CANVAS";B2:B5;48)'], explain: 'Gunakan MINIFS.' },
+        { type: 'formula', bab: 'Bab 2 · Agregasi', level: 'advance', q: 'Kalikan Harga (B2:B4) dengan Qty (C2:C4) lalu jumlahkan tanpa kolom bantu.', accept: ['=SUMPRODUCT(B2:B4;C2:C4)'], explain: 'Gunakan SUMPRODUCT(B2:B4;C2:C4).' },
+        { type: 'formula', bab: 'Bab 2 · Agregasi', level: 'advance', q: 'Hitung telat Asep (A2:A5) dari timestamp B2:B5 lewat 08:00 pakai SUMPRODUCT + MOD.', accept: ['=SUMPRODUCT(--(A2:A5="Asep");--(MOD(B2:B5;1)>TIME(8;0;0)))'], explain: 'MOD(B2:B5;1) mengambil bagian jam dari Date+Time.' },
+        { type: 'formula', bab: 'Bab 2 · Logika', level: 'advance', q: 'IF + AND: jika B2="DONE" dan C2>=5000 hasil "Bonus", selain itu "Normal".', accept: ['=IF(AND(B2="DONE";C2>=5000);"Bonus";"Normal")'], explain: 'AND memastikan dua syarat terpenuhi.' },
+        { type: 'formula', bab: 'Bab 2 · Logika', level: 'advance', q: 'IF + OR: jika B2="CANCEL" atau C2<2000 hasil "Cek Ulang", selain itu "Aman".', accept: ['=IF(OR(B2="CANCEL";C2<2000);"Cek Ulang";"Aman")'], explain: 'OR cukup salah satu syarat benar.' }
       ],
       bab3: [
         { type: 'mcq', bab: 'Bab 3 · Pivot Table', level: 'basic', q: 'Area Pivot Table yang paling tepat untuk mengelompokkan daftar Sales ke bawah adalah...', options: ['FILTERS', 'COLUMNS', 'ROWS', 'VALUES'], answer: 2, explain: 'ROWS menyusun kategori secara vertikal.' },
@@ -179,34 +194,34 @@
         { type: 'mcq', bab: 'Bab 3 · Pivot Table', level: 'basic', q: 'Area FILTERS berfungsi untuk...', options: ['Menjumlahkan angka', 'Menyaring seluruh laporan Pivot', 'Membuat grafik otomatis', 'Mengurutkan abjad kolom'], answer: 1, explain: 'FILTERS menyaring data yang masuk ke Pivot Table.' },
         { type: 'mcq', bab: 'Bab 3 · Pivot Table', level: 'basic', q: 'Jika nilai ACV tampil sebagai Count padahal ingin dijumlahkan, ubah di...', options: ['Show Values As', 'Summarize Values By → Sum', 'Number Format → Text', 'Field Headers'], answer: 1, explain: 'Summarize Values By mengatur fungsi agregasi.' },
         { type: 'mcq', bab: 'Bab 3 · Pivot Table', level: 'advance', q: 'Mengapa data mentah sebaiknya tidak ada baris Total di tengah tabel sebelum membuat Pivot?', options: ['Pivot akan mengabaikan kolom', 'Baris Total bisa terhitung ganda di agregasi', 'Excel menolak file .xlsx', 'Pivot tidak bisa pakai semicolon'], answer: 1, explain: 'Sub-total/grand total di sumber data memicu double counting.' },
-        { type: 'formula', bab: 'Bab 3 · Pivot Table', level: 'basic', q: 'Ketik kata kunci menu untuk mengubah agregasi (misal Count → Sum):', accept: ['SUMMARIZE VALUES BY'], hint: 'PILIH DISINI', explain: 'Value Field Settings → Summarize Values By.' },
-        { type: 'formula', bab: 'Bab 3 · Pivot Table', level: 'basic', q: 'Ketik kata kunci menu untuk mengubah tampilan ke persen total:', accept: ['% OF GRAND TOTAL'], hint: 'PILIH DISINI', explain: 'Show Values As → % of Grand Total.' },
+        { type: 'formula', bab: 'Bab 3 · Pivot Table', level: 'basic', q: 'Ketik kata kunci menu untuk mengubah agregasi (misal Count → Sum):', accept: ['SUMMARIZE VALUES BY'], explain: 'Value Field Settings → Summarize Values By.' },
+        { type: 'formula', bab: 'Bab 3 · Pivot Table', level: 'basic', q: 'Ketik kata kunci menu untuk mengubah tampilan ke persen total:', accept: ['% OF GRAND TOTAL'], explain: 'Show Values As → % of Grand Total.' },
         { type: 'mcq', bab: 'Bab 3 · Pivot Table', level: 'advance', q: 'Setelah data sumber di-update (tambah baris baru), langkah wajib pada Pivot Table adalah...', options: ['Buat ulang Pivot dari awal', 'Klik Refresh (Alt+F5)', 'Hapus area VALUES', 'Ganti ke Mode Manual'], answer: 1, explain: 'Refresh memperbarui cache Pivot sesuai data terbaru.' },
         { type: 'mcq', bab: 'Bab 3 · Pivot Table', level: 'advance', q: 'Untuk membandingkan Week 47, 48, dan 49 berdampingan, letakkan field Week di...', options: ['FILTERS', 'COLUMNS', 'VALUES', 'BLANK'], answer: 1, explain: 'COLUMNS menyusun periode secara horizontal.' },
         { type: 'mcq', bab: 'Bab 3 · Pivot Table', level: 'advance', q: 'Menampilkan sel kosong di Pivot sebagai 0 diatur di...', options: ['PivotTable Options → For empty cells show', 'Conditional Formatting', 'Data Validation', 'Freeze Panes'], answer: 0, explain: 'PivotTable Options → For empty cells show: 0.' }
       ],
       bab4: [
         { type: 'mcq', bab: 'Bab 4 · Lookup', level: 'basic', q: 'Argumen range_lookup pada VLOOKUP yang berarti exact match adalah...', options: ['1', 'TRUE', '0 (FALSE)', '-1'], answer: 2, explain: '0 atau FALSE mencari kecocokan persis.' },
-        { type: 'formula', bab: 'Bab 4 · Lookup', level: 'basic', q: 'Tulis rumus VLOOKUP exact match mencari A2 di tabel $E$2:$G$20, ambil kolom ke-2.', accept: ['=VLOOKUP(A2;$E$2:$G$20;2;0)', '=VLOOKUP(A2;$E$2:$G$20;2;FALSE)'], hint: '=FUNGSI(...', explain: 'Gunakan 0 (FALSE) di argumen terakhir.' },
+        { type: 'formula', bab: 'Bab 4 · Lookup', level: 'basic', q: 'Tulis rumus VLOOKUP exact match mencari A2 di tabel $E$2:$G$20, ambil kolom ke-2.', accept: ['=VLOOKUP(A2;$E$2:$G$20;2;0)', '=VLOOKUP(A2;$E$2:$G$20;2;FALSE)'], explain: 'Gunakan 0 (FALSE) di argumen terakhir.' },
         { type: 'mcq', bab: 'Bab 4 · Lookup', level: 'basic', q: 'Kombinasi klasik untuk mencari nilai di sebelah KIRI kolom kunci adalah...', options: ['VLOOKUP', 'INDEX + MATCH', 'SUMIFS', 'COUNTIF'], answer: 1, explain: 'INDEX/MATCH tidak terikat arah kanan seperti VLOOKUP.' },
-        { type: 'formula', bab: 'Bab 4 · Lookup', level: 'advance', q: 'Tulis INDEX MATCH mencari A2 di $B$2:$B$20 lalu ambil hasil dari $A$2:$A$20.', accept: ['=INDEX($A$2:$A$20;MATCH(A2;$B$2:$B$20;0))'], hint: '=FUNGSI(...', explain: 'MATCH menemukan baris, INDEX mengambil nilai.' },
-        { type: 'formula', bab: 'Bab 4 · Lookup', level: 'basic', q: 'Tulis XLOOKUP mencari A2 di $B$2:$B$20 dan mengembalikan $A$2:$A$20.', accept: ['=XLOOKUP(A2;$B$2:$B$20;$A$2:$A$20)'], hint: '=FUNGSI(...', explain: 'XLOOKUP mendukung lookup ke kiri secara native.' },
+        { type: 'formula', bab: 'Bab 4 · Lookup', level: 'advance', q: 'Tulis INDEX MATCH mencari A2 di $B$2:$B$20 lalu ambil hasil dari $A$2:$A$20.', accept: ['=INDEX($A$2:$A$20;MATCH(A2;$B$2:$B$20;0))'], explain: 'MATCH menemukan baris, INDEX mengambil nilai.' },
+        { type: 'formula', bab: 'Bab 4 · Lookup', level: 'basic', q: 'Tulis XLOOKUP mencari A2 di $B$2:$B$20 dan mengembalikan $A$2:$A$20.', accept: ['=XLOOKUP(A2;$B$2:$B$20;$A$2:$A$20)'], explain: 'XLOOKUP mendukung lookup ke kiri secara native.' },
         { type: 'mcq', bab: 'Bab 4 · Lookup', level: 'advance', q: 'Kelemahan utama VLOOKUP saat ada penyisipan kolom di tengah tabel referensi adalah...', options: ['Hasil otomatis jadi 0', 'col_index_num statis bisa salah kolom', 'Tidak bisa membaca teks', 'Menghapus format tanggal'], answer: 1, explain: 'Nomor indeks kolom tidak ikut bergeser otomatis.' },
         { type: 'mcq', bab: 'Bab 4 · Lookup', level: 'advance', q: 'Jika kunci tidak ditemukan di XLOOKUP, argumen ke-4 dipakai untuk...', options: ['Menentukan arah sort', 'Nilai pengganti (if_not_found)', 'Menghitung rata-rata', 'Mengunci baris'], answer: 1, explain: 'Argumen ke-4 XLOOKUP adalah if_not_found.' },
-        { type: 'formula', bab: 'Bab 4 · Lookup', level: 'advance', q: 'Bungkus =VLOOKUP(A2;$E$2:$G$20;2;0) agar jika tidak ketemu tampil "-".', accept: ['=IFERROR(VLOOKUP(A2;$E$2:$G$20;2;0);"-")', '=IFNA(VLOOKUP(A2;$E$2:$G$20;2;0);"-")'], hint: '=FUNGSI(...', explain: 'IFERROR/IFNA menangkap #N/A.' },
+        { type: 'formula', bab: 'Bab 4 · Lookup', level: 'advance', q: 'Bungkus =VLOOKUP(A2;$E$2:$G$20;2;0) agar jika tidak ketemu tampil "-".', accept: ['=IFERROR(VLOOKUP(A2;$E$2:$G$20;2;0);"-")', '=IFNA(VLOOKUP(A2;$E$2:$G$20;2;0);"-")'], explain: 'IFERROR/IFNA menangkap #N/A.' },
         { type: 'mcq', bab: 'Bab 4 · Lookup', level: 'advance', q: 'Untuk mencocokkan kombinasi NOPOL + WEEK pada lookup, cara yang tepat adalah...', options: ['Menggabungkan kunci (NOPOL&WEEK)', 'Memakai DAY()', 'Menghapus header', 'Mengubah ke Pivot'], answer: 0, explain: 'Kunci komposit menyatukan dua kolom menjadi satu identitas.' },
         { type: 'mcq', bab: 'Bab 4 · Lookup', level: 'advance', q: 'MATCH dengan match_type = 0 mensyaratkan data...', options: ['Wajib ascending', 'Wajib descending', 'Tidak wajib terurut', 'Harus angka bulat'], answer: 2, explain: 'Match type 0 mencari exact match tanpa perlu sort.' }
       ],
       bab5: [
         { type: 'mcq', bab: 'Bab 5 · Shortcut', level: 'basic', q: 'Shortcut membuka dialog Paste Special adalah...', options: ['Ctrl + Alt + V', 'Ctrl + Shift + V', 'Alt + Enter', 'F4'], answer: 0, explain: 'Ctrl + Alt + V membuka Paste Special.' },
-        { type: 'formula', bab: 'Bab 5 · Shortcut', level: 'basic', q: 'Ketik shortcut untuk mengunci referensi sel (absolut $A$1):', accept: ['F4'], hint: 'Jawab disini', explain: 'F4 memutar referensi relatif ↔ absolut.' },
+        { type: 'formula', bab: 'Bab 5 · Shortcut', level: 'basic', q: 'Ketik shortcut untuk mengunci referensi sel (absolut $A$1):', accept: ['F4'], explain: 'F4 memutar referensi relatif ↔ absolut.' },
         { type: 'mcq', bab: 'Bab 5 · Shortcut', level: 'basic', q: 'Shortcut mengaktifkan/menonaktifkan AutoFilter pada tabel adalah...', options: ['Ctrl + Shift + L', 'Ctrl + T', 'Ctrl + H', 'Ctrl + K'], answer: 0, explain: 'Ctrl + Shift + L toggles Filter.' },
-        { type: 'formula', bab: 'Bab 5 · Shortcut', level: 'basic', q: 'Ketik shortcut untuk Find & Replace:', accept: ['CTRL+H'], hint: 'Jawab Disini', explain: 'Ctrl + H membuka tab Replace.' },
+        { type: 'formula', bab: 'Bab 5 · Shortcut', level: 'basic', q: 'Ketik shortcut untuk Find & Replace:', accept: ['CTRL+H'], explain: 'Ctrl + H membuka tab Replace.' },
         { type: 'mcq', bab: 'Bab 5 · Shortcut', level: 'basic', q: 'Shortcut berpindah antar sheet ke kanan adalah...', options: ['Ctrl + Page Down', 'Ctrl + Tab', 'Alt + Tab', 'Shift + F11'], answer: 0, explain: 'Ctrl + Page Down ke sheet berikutnya.' },
         { type: 'mcq', bab: 'Bab 5 · Shortcut', level: 'advance', q: 'Shortcut mengulang aksi terakhir di Excel adalah...', options: ['F4', 'F2', 'F9', 'F12'], answer: 0, explain: 'F4 juga berfungsi sebagai Redo/Repeat.' },
-        { type: 'formula', bab: 'Bab 5 · Shortcut', level: 'advance', q: 'Ketik shortcut untuk masuk ke mode edit isi sel aktif:', accept: ['F2'], hint: 'Jawab Disini', explain: 'F2 mengaktifkan edit langsung di sel.' },
+        { type: 'formula', bab: 'Bab 5 · Shortcut', level: 'advance', q: 'Ketik shortcut untuk masuk ke mode edit isi sel aktif:', accept: ['F2'], explain: 'F2 mengaktifkan edit langsung di sel.' },
         { type: 'mcq', bab: 'Bab 5 · Shortcut', level: 'advance', q: 'Shortcut memilih seluruh blok data yang bersebelahan (Current Region) adalah...', options: ['Ctrl + A', 'Ctrl + Space', 'Shift + Space', 'Alt + ='], answer: 0, explain: 'Ctrl + A memilih blok data aktif.' },
-        { type: 'formula', bab: 'Bab 5 · Shortcut', level: 'advance', q: 'Ketik shortcut AutoSum cepat:', accept: ['ALT+=', 'ALT+SHIFT+='], hint: 'Jawab Disini', explain: 'Alt + = menyisipkan SUM otomatis.' },
+        { type: 'formula', bab: 'Bab 5 · Shortcut', level: 'advance', q: 'Ketik shortcut AutoSum cepat:', accept: ['ALT+=', 'ALT+SHIFT+='], explain: 'Alt + = menyisipkan SUM otomatis.' },
         { type: 'mcq', bab: 'Bab 5 · Shortcut', level: 'advance', q: 'Shortcut menyisipkan baris baru cepat setelah memilih baris adalah...', options: ['Ctrl + Shift + +', 'Ctrl + -', 'Ctrl + ;', 'Ctrl + :'], answer: 0, explain: 'Ctrl + Shift + + menyisipkan baris/kolom.' }
       ]
     };
@@ -279,6 +294,11 @@
         const card = document.createElement('div');
         card.className = 'bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-3';
 
+        const isFormula = item.accept && item.accept.some((a) => a.startsWith('='));
+        const placeholderText = isFormula
+          ? 'Ketik rumus diawali = di sini...'
+          : 'Ketik jawaban singkat / shortcut di sini...';
+
         const inputHtml = item.type === 'formula'
           ? `
             <div class="space-y-1.5">
@@ -287,7 +307,7 @@
                 name="q${idx}"
                 data-type="formula"
                 required
-                placeholder="Ketik jawaban (contoh: ${item.hint || '=FUNGSI(..:..)'})"
+                placeholder="${placeholderText}"
                 class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#15ACF7]"
               />
               <div class="text-[11px] text-slate-400">Gunakan titik koma (;) sesuai panduan. Tidak sensitif huruf besar/kecil.</div>
@@ -347,9 +367,14 @@
     }
 
     function drawResultCard(name, correct, total, babStats) {
+      const entries = Object.entries(babStats);
+      const rows = Math.max(1, Math.ceil(entries.length / 2));
+      const W = 1200;
+      const H = Math.max(660, 460 + rows * 84 + 90);
+      canvas.width = W;
+      canvas.height = H;
+
       const ctx = canvas.getContext('2d');
-      const W = canvas.width;
-      const H = canvas.height;
       const score = Math.round((correct / total) * 100);
       const pred = getPredicate(score);
       const modeLabel = TEST_MODES[currentMode].label;
@@ -451,31 +476,40 @@
       ctx.font = 'bold 22px Inter, sans-serif';
       ctx.fillText('Ringkasan Penguasaan per Bab', 64, 408);
 
-      const entries = Object.entries(babStats);
       const colW = (W - 128 - 20) / 2;
-      entries.forEach(([bab, st], i) => {
+      entries.forEach(([babKey, st], i) => {
         const col = i % 2;
         const row = Math.floor(i / 2);
         const x = 64 + col * (colW + 20);
-        const y = 448 + row * 66;
+        const y = 448 + row * 84;
+        const cardH = 70;
 
         ctx.fillStyle = '#FFFFFF';
         ctx.strokeStyle = '#DCEBF7';
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.roundRect(x, y, colW, 52, 14);
+        ctx.roundRect(x, y, colW, cardH, 14);
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = '#334155';
-        ctx.font = '600 18px Inter, sans-serif';
-        ctx.fillText(bab, x + 20, y + 16);
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 18px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(babKey, x + 20, y + 13);
 
         ctx.fillStyle = st.c === st.t ? '#10B981' : '#0C8AD1';
         ctx.font = 'bold 18px Inter, sans-serif';
         ctx.textAlign = 'right';
-        ctx.fillText(`${st.c}/${st.t} benar`, x + colW - 20, y + 16);
+        ctx.fillText(`${st.c}/${st.t} benar`, x + colW - 20, y + 13);
+
+        const topicText = st.topic || BAB_TITLES[babKey] || '';
+        const subLabel = topicText ? `${babKey} - ${topicText}` : babKey;
+        const clippedSub = subLabel.length > 52 ? subLabel.slice(0, 52) + '…' : subLabel;
+
+        ctx.fillStyle = '#64748B';
+        ctx.font = '500 15px Inter, sans-serif';
         ctx.textAlign = 'left';
+        ctx.fillText(clippedSub, x + 20, y + 40);
       });
 
       ctx.fillStyle = '#64748B';
@@ -502,8 +536,17 @@
         const graded = gradeQuestion(item, idx);
         if (graded.isRight) correct++;
 
-        const babKey = item.bab.split(' · ')[0];
-        if (!babStats[babKey]) babStats[babKey] = { c: 0, t: 0 };
+        const rawBab = String(item.bab || '');
+        const babKey = rawBab.split('·')[0].trim();
+        const rawTopic = rawBab.split('·')[1]?.trim() || '';
+
+        if (!babStats[babKey]) {
+          babStats[babKey] = {
+            c: 0,
+            t: 0,
+            topic: BAB_TITLES[babKey] || rawTopic
+          };
+        }
         babStats[babKey].t++;
         if (graded.isRight) babStats[babKey].c++;
 
