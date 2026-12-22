@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tes &amp; Latihan - E-Book Excel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#F4F7FB] text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 font-sans antialiased">
+
+  <div class="no-print fixed top-0 left-0 w-full h-1 z-50 bg-transparent">
+    <div id="progressBar" class="h-full bg-gradient-to-r from-[#15ACF7] to-[#4AC0FF]"></div>
+  </div>
+
+  <header class="no-print sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 mt-1">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <a href="index.html" class="flex items-center gap-2 shrink-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-[#15ACF7] to-[#4AC0FF] flex items-center justify-center text-white font-bold shadow-sm text-xs sm:text-sm">mz</div>
+        <div class="hidden sm:block">
+          <div class="text-sm font-bold text-slate-900 dark:text-white leading-tight">E-Book Excel</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">Tes &amp; Evaluasi</div>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 px-1 flex-1 justify-start md:justify-center">
+        <a href="index.html#toc" class="px-2.5 py-1.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-[#0C8AD1] dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition-colors">&larr; Daftar Isi</a>
+        <span class="px-2.5 py-1.5 rounded-full text-xs font-semibold bg-[#15ACF7]/15 text-[#0C8AD1] dark:text-[#4AC0FF] whitespace-nowrap">Tes Latihan</span>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="themeToggle" type="button" aria-label="Toggle Dark atau Light Mode" class="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" /></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-6">
+
+    <!-- Intro -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-3">
+      <span class="inline-block px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950/60 text-[#0C8AD1] dark:text-[#4AC0FF] border border-sky-200 dark:border-sky-800 text-xs font-bold uppercase tracking-wider">Evaluasi Praktik</span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Tes &amp; Latihan Excel Operasional</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-300">
+        Pilih materi tes (10 soal per bab atau mode campuran), isi nama lengkap, lalu kerjakan soal pilihan ganda maupun input rumus. Gunakan pemisah <strong>titik koma (<code class="font-mono">;</code>)</strong> sesuai standar panduan.
+      </p>
+    </div>
+
+    <!-- Form Tes -->
+    <form id="quizForm" class="space-y-5">
+      <!-- Nama Peserta -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-2">
+        <label for="userName" class="block text-sm font-bold text-slate-900 dark:text-white">
+          Nama Lengkap <span class="text-rose-500">*</span>
+        </label>
+        <input
+          type="text"
+          id="userName"
+          required
+          placeholder="Contoh: Muhammad Muzany Mulyoutomo"
+          class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#15ACF7] text-sm text-slate-900 dark:text-white"
+        />
+        <p class="text-xs text-slate-500 dark:text-slate-400">Nama ini akan tercetak otomatis di kartu hasil PNG yang kamu unduh.</p>
+      </div>
+
+      <!-- Pemilih Mode Tes -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-sm font-bold text-slate-900 dark:text-white">Pilih Materi / Mode Tes</span>
+          <span id="modeBadge" class="text-xs font-mono font-semibold text-[#0C8AD1] dark:text-[#4AC0FF]">Campuran Biasa</span>
+        </div>
+        <div id="modeSelector" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <!-- Container Soal -->
+      <div id="questionsContainer" class="space-y-4"></div>
+
+      <!-- Submit -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+        <p id="formError" class="text-xs sm:text-sm font-medium text-rose-600 dark:text-rose-400 hidden"></p>
+        <button
+          type="submit"
+          class="sm:ml-auto px-6 py-3 rounded-xl bg-[#15ACF7] hover:bg-[#0C8AD1] text-white text-sm font-bold shadow-md transition-colors"
+        >
+          Submit Jawaban &amp; Lihat Hasil
+        </button>
+      </div>
+    </form>
+
+    <!-- Panel Hasil -->
+    <section id="resultSection" class="hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-bold uppercase tracking-wider mb-1">Hasil Evaluasi</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white" id="resultTitle">Skor Kamu</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              id="downloadBtn"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#15ACF7] hover:bg-[#0C8AD1] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" /></svg>
+              Unduh Hasil (PNG)
+            </button>
+            <button
+              type="button"
+              id="retryBtn"
+              class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold transition-colors"
+            >
+              Ganti Mode / Ulangi
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-950">
+          <canvas id="resultCanvas" width="1200" height="720" class="w-full h-auto block"></canvas>
+        </div>
+
+        <div class="pt-2 space-y-3">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Rincian Jawaban &amp; Pembahasan</h3>
+          <div id="reviewContainer" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800 pt-5 pb-10 text-center space-y-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <div class="font-semibold text-slate-700 dark:text-slate-300">&copy; 2026 Muhammad Muzany Mulyoutomo</div>
+      <div class="text-[11px]">&middot; E-Book Panduan Excel Operasional &middot;</div>
+    </footer>
+  </main>
+
+  <script>
+    const TEST_MODES = {
+      bab1: { label: 'Bab 1 · Basic', desc: '10 soal (PG + Input Rumus)', count: 10 },
+      bab2: { label: 'Bab 2 · Agregasi', desc: '10 soal (PG + Input Rumus)', count: 10 },
+      bab3: { label: 'Bab 3 · Pivot Table', desc: '10 soal (PG + Input Rumus)', count: 10 },
+      bab4: { label: 'Bab 4 · Lookup', desc: '10 soal (PG + Input Rumus)', count: 10 },
+      bab5: { label: 'Bab 5 · Shortcut', desc: '10 soal (PG + Input Rumus)', count: 10 },
+      mix_basic: { label: 'Campuran Biasa', desc: '10 soal merata Bab 1–5', count: 10 },
+      mix_advance: { label: 'Campuran Advance', desc: '10 soal jebakan & kombinasi', count: 10 }
+    };
+
+    const BANK_BY_BAB = {
+      bab1: [
+        { type: 'mcq', bab: 'Bab 1 · Basic', level: 'basic', q: 'Fungsi mana yang menjumlahkan seluruh angka di B2:B10?', options: ['=COUNT(B2:B10)', '=SUM(B2:B10)', '=COUNTA(B2:B10)', '=AVERAGE(B2:B10)'], answer: 1, explain: 'SUM menjumlahkan nilai numerik.' },
+        { type: 'formula', bab: 'Bab 1 · Basic', level: 'basic', q: 'Tulis rumus untuk menjumlahkan sel B2 sampai B5 (pakai ;).', accept: ['=SUM(B2:B5)'], hint: '=FUNGSI(...', explain: 'Gunakan =SUM(B2:B5).' },
+        { type: 'mcq', bab: 'Bab 1 · Basic', level: 'basic', q: 'Perbedaan utama COUNT dan COUNTA adalah...', options: ['COUNT hitung teks, COUNTA hitung angka', 'COUNT hitung angka saja, COUNTA hitung semua sel tidak kosong', 'Keduanya mengabaikan tanggal', 'COUNTA hanya untuk baris'], answer: 1, explain: 'COUNT khusus angka; COUNTA semua isi non-kosong.' },
+        { type: 'formula', bab: 'Bab 1 · Basic', level: 'basic', q: 'Tulis rumus menghitung jumlah sel berisi angka di B2:B20.', accept: ['=COUNT(B2:B20)'], hint: '=FUNGSI(...', explain: 'Gunakan =COUNT(B2:B20).' },
+        { type: 'formula', bab: 'Bab 1 · Basic', level: 'basic', q: 'Tulis rumus mencari nilai tertinggi di rentang C2:C50.', accept: ['=MAX(C2:C50)'], hint: '=FUNGSI(...', explain: 'Gunakan =MAX(C2:C50).' },
+        { type: 'formula', bab: 'Bab 1 · Basic', level: 'basic', q: 'Tulis rumus mencari nilai terendah di rentang C2:C50.', accept: ['=MIN(C2:C50)'], hint: '=FUNGSI(...)', explain: 'Gunakan =MIN(C2:C50).' },
+        { type: 'formula', bab: 'Bab 1 · Basic', level: 'basic', q: 'Tulis rumus mengambil angka tanggal (1–31) dari sel A2.', accept: ['=DAY(A2)'], hint: '=FUNGSI(...)', explain: 'Gunakan =DAY(A2).' },
+        { type: 'formula', bab: 'Bab 1 · Basic', level: 'advance', q: 'Tulis rumus mengubah tanggal di A2 menjadi nama hari lengkap (Saturday).', accept: ['=TEXT(A2;"dddd")'], hint: '=FUNGSI(...', explain: 'Format "dddd" menampilkan nama hari lengkap.' },
+        { type: 'formula', bab: 'Bab 1 · Basic', level: 'advance', q: 'Tulis rumus mengubah tanggal di A2 menjadi singkatan bulan 3 huruf (Dec).', accept: ['=TEXT(A2;"mmm")'], hint: '=FUNGSI(...', explain: 'Format "mmm" menampilkan singkatan bulan.' },
+        { type: 'formula', bab: 'Bab 1 · Basic', level: 'advance', q: 'A2 berisi LIVIA-BONDOWOSO / SWS-GRESIK. Tulis rumus LEFT dinamis sebelum tanda "-" sehingga hasilnya LIVIA & SWS.', accept: ['=LEFT(A2;FIND("-";A2)-1)', '=IFERROR(LEFT(A2;FIND("-";A2)-1);A2)'], hint: '=FUNGSI(...', explain: 'FIND("-")-1 mengambil panjang tepat sebelum tanda "-".' }
+      ],
+      bab2: [
+        { type: 'mcq', bab: 'Bab 2 · Agregasi', level: 'basic', q: 'Fungsi yang tepat untuk menjumlahkan ACV dengan 2 kriteria AND (Sales & Week) adalah...', options: ['=SUMIF(...)', '=SUMIFS(...)', '=COUNTIFS(...)', '=MOD(...)'], answer: 1, explain: 'SUMIFS mendukung multi-kriteria AND.' },
+        { type: 'formula', bab: 'Bab 2 · Agregasi', level: 'basic', q: 'Jumlahkan C2:C5 jika A2:A5="ANDRI TKO" dan B2:B5=48.', accept: ['=SUMIFS(C2:C5;A2:A5;"ANDRI TKO";B2:B5;48)'], hint: '=FUNGSI(...', explain: 'Urutan SUMIFS: sum_range lalu pasangan kriteria.' },
+        { type: 'formula', bab: 'Bab 2 · Agregasi', level: 'basic', q: 'Hitung frekuensi A2:A5="Asep" dan B2:B5="DONE".', accept: ['=COUNTIFS(A2:A5;"Asep";B2:B5;"DONE")'], hint: '=FUNGSI(...', explain: 'Gunakan COUNTIFS dengan 2 pasangan kriteria.' },
+        { type: 'formula', bab: 'Bab 2 · Agregasi', level: 'basic', q: 'Hitung rata-rata C2:C5 untuk A2:A5="LMS-SUKOREJO" dan Week 48.', accept: ['=AVERAGEIFS(C2:C5;A2:A5;"LMS-SUKOREJO";B2:B5;48)'], hint: '=FUNGSI(...', explain: 'Gunakan AVERAGEIFS.' },
+        { type: 'formula', bab: 'Bab 2 · Agregasi', level: 'basic', q: 'Cari nilai maksimum C2:C5 untuk A2:A5="YUDIA CANVAS" dan Week 48.', accept: ['=MAXIFS(C2:C5;A2:A5;"YUDIA CANVAS";B2:B5;48)'], hint: '=FUNGSI(...', explain: 'Gunakan MAXIFS.' },
+        { type: 'formula', bab: 'Bab 2 · Agregasi', level: 'basic', q: 'Cari nilai minimum C2:C5 untuk A2:A5="YUDIA CANVAS" dan Week 48.', accept: ['=MINIFS(C2:C5;A2:A5;"YUDIA CANVAS";B2:B5;48)'], hint: '=FUNGSI(...', explain: 'Gunakan MINIFS.' },
+        { type: 'formula', bab: 'Bab 2 · Agregasi', level: 'advance', q: 'Kalikan Harga (B2:B4) dengan Qty (C2:C4) lalu jumlahkan tanpa kolom bantu.', accept: ['=SUMPRODUCT(B2:B4;C2:C4)'], hint: '=FUNGSI(...', explain: 'Gunakan SUMPRODUCT(B2:B4;C2:C4).' },
+        { type: 'formula', bab: 'Bab 2 · Agregasi', level: 'advance', q: 'Hitung telat Asep (A2:A5) dari timestamp B2:B5 lewat 08:00 pakai SUMPRODUCT + MOD.', accept: ['=SUMPRODUCT(--(A2:A5="Asep");--(MOD(B2:B5;1)>TIME(8;0;0)))'], hint: '=FUNGSI(...', explain: 'MOD(B2:B5;1) mengambil bagian jam dari Date+Time.' },
+        { type: 'formula', bab: 'Bab 2 · Logika', level: 'advance', q: 'IF + AND: jika B2="DONE" dan C2>=5000 hasil "Bonus", selain itu "Normal".', accept: ['=IF(AND(B2="DONE";C2>=5000);"Bonus";"Normal")'], hint: '=FUNGSI(...', explain: 'AND memastikan dua syarat terpenuhi.' },
+        { type: 'formula', bab: 'Bab 2 · Logika', level: 'advance', q: 'IF + OR: jika B2="CANCEL" atau C2<2000 hasil "Cek Ulang", selain itu "Aman".', accept: ['=IF(OR(B2="CANCEL";C2<2000);"Cek Ulang";"Aman")'], hint: '=FUNGSI(...', explain: 'OR cukup salah satu syarat benar.' }
+      ],
+      bab3: [
+        { type: 'mcq', bab: 'Bab 3 · Pivot Table', level: 'basic', q: 'Area Pivot Table yang paling tepat untuk mengelompokkan daftar Sales ke bawah adalah...', options: ['FILTERS', 'COLUMNS', 'ROWS', 'VALUES'], answer: 2, explain: 'ROWS menyusun kategori secara vertikal.' },
+        { type: 'mcq', bab: 'Bab 3 · Pivot Table', level: 'basic', q: 'Pengaturan untuk menampilkan persentase tiap baris terhadap total akhir adalah...', options: ['Summarize Values By → Sum', 'Show Values As → % of Grand Total', 'Report Layout → Compact', 'Group Field → Months'], answer: 1, explain: 'Show Values As → % of Grand Total.' },
+        { type: 'mcq', bab: 'Bab 3 · Pivot Table', level: 'basic', q: 'Area FILTERS berfungsi untuk...', options: ['Menjumlahkan angka', 'Menyaring seluruh laporan Pivot', 'Membuat grafik otomatis', 'Mengurutkan abjad kolom'], answer: 1, explain: 'FILTERS menyaring data yang masuk ke Pivot Table.' },
+        { type: 'mcq', bab: 'Bab 3 · Pivot Table', level: 'basic', q: 'Jika nilai ACV tampil sebagai Count padahal ingin dijumlahkan, ubah di...', options: ['Show Values As', 'Summarize Values By → Sum', 'Number Format → Text', 'Field Headers'], answer: 1, explain: 'Summarize Values By mengatur fungsi agregasi.' },
+        { type: 'mcq', bab: 'Bab 3 · Pivot Table', level: 'advance', q: 'Mengapa data mentah sebaiknya tidak ada baris Total di tengah tabel sebelum membuat Pivot?', options: ['Pivot akan mengabaikan kolom', 'Baris Total bisa terhitung ganda di agregasi', 'Excel menolak file .xlsx', 'Pivot tidak bisa pakai semicolon'], answer: 1, explain: 'Sub-total/grand total di sumber data memicu double counting.' },
+        { type: 'formula', bab: 'Bab 3 · Pivot Table', level: 'basic', q: 'Ketik kata kunci menu untuk mengubah agregasi (misal Count → Sum):', accept: ['SUMMARIZE VALUES BY'], hint: 'PILIH DISINI', explain: 'Value Field Settings → Summarize Values By.' },
+        { type: 'formula', bab: 'Bab 3 · Pivot Table', level: 'basic', q: 'Ketik kata kunci menu untuk mengubah tampilan ke persen total:', accept: ['% OF GRAND TOTAL'], hint: 'PILIH DISINI', explain: 'Show Values As → % of Grand Total.' },
+        { type: 'mcq', bab: 'Bab 3 · Pivot Table', level: 'advance', q: 'Setelah data sumber di-update (tambah baris baru), langkah wajib pada Pivot Table adalah...', options: ['Buat ulang Pivot dari awal', 'Klik Refresh (Alt+F5)', 'Hapus area VALUES', 'Ganti ke Mode Manual'], answer: 1, explain: 'Refresh memperbarui cache Pivot sesuai data terbaru.' },
+        { type: 'mcq', bab: 'Bab 3 · Pivot Table', level: 'advance', q: 'Untuk membandingkan Week 47, 48, dan 49 berdampingan, letakkan field Week di...', options: ['FILTERS', 'COLUMNS', 'VALUES', 'BLANK'], answer: 1, explain: 'COLUMNS menyusun periode secara horizontal.' },
+        { type: 'mcq', bab: 'Bab 3 · Pivot Table', level: 'advance', q: 'Menampilkan sel kosong di Pivot sebagai 0 diatur di...', options: ['PivotTable Options → For empty cells show', 'Conditional Formatting', 'Data Validation', 'Freeze Panes'], answer: 0, explain: 'PivotTable Options → For empty cells show: 0.' }
+      ],
+      bab4: [
+        { type: 'mcq', bab: 'Bab 4 · Lookup', level: 'basic', q: 'Argumen range_lookup pada VLOOKUP yang berarti exact match adalah...', options: ['1', 'TRUE', '0 (FALSE)', '-1'], answer: 2, explain: '0 atau FALSE mencari kecocokan persis.' },
+        { type: 'formula', bab: 'Bab 4 · Lookup', level: 'basic', q: 'Tulis rumus VLOOKUP exact match mencari A2 di tabel $E$2:$G$20, ambil kolom ke-2.', accept: ['=VLOOKUP(A2;$E$2:$G$20;2;0)', '=VLOOKUP(A2;$E$2:$G$20;2;FALSE)'], hint: '=FUNGSI(...', explain: 'Gunakan 0 (FALSE) di argumen terakhir.' },
+        { type: 'mcq', bab: 'Bab 4 · Lookup', level: 'basic', q: 'Kombinasi klasik untuk mencari nilai di sebelah KIRI kolom kunci adalah...', options: ['VLOOKUP', 'INDEX + MATCH', 'SUMIFS', 'COUNTIF'], answer: 1, explain: 'INDEX/MATCH tidak terikat arah kanan seperti VLOOKUP.' },
+        { type: 'formula', bab: 'Bab 4 · Lookup', level: 'advance', q: 'Tulis INDEX MATCH mencari A2 di $B$2:$B$20 lalu ambil hasil dari $A$2:$A$20.', accept: ['=INDEX($A$2:$A$20;MATCH(A2;$B$2:$B$20;0))'], hint: '=FUNGSI(...', explain: 'MATCH menemukan baris, INDEX mengambil nilai.' },
+        { type: 'formula', bab: 'Bab 4 · Lookup', level: 'basic', q: 'Tulis XLOOKUP mencari A2 di $B$2:$B$20 dan mengembalikan $A$2:$A$20.', accept: ['=XLOOKUP(A2;$B$2:$B$20;$A$2:$A$20)'], hint: '=FUNGSI(...', explain: 'XLOOKUP mendukung lookup ke kiri secara native.' },
+        { type: 'mcq', bab: 'Bab 4 · Lookup', level: 'advance', q: 'Kelemahan utama VLOOKUP saat ada penyisipan kolom di tengah tabel referensi adalah...', options: ['Hasil otomatis jadi 0', 'col_index_num statis bisa salah kolom', 'Tidak bisa membaca teks', 'Menghapus format tanggal'], answer: 1, explain: 'Nomor indeks kolom tidak ikut bergeser otomatis.' },
+        { type: 'mcq', bab: 'Bab 4 · Lookup', level: 'advance', q: 'Jika kunci tidak ditemukan di XLOOKUP, argumen ke-4 dipakai untuk...', options: ['Menentukan arah sort', 'Nilai pengganti (if_not_found)', 'Menghitung rata-rata', 'Mengunci baris'], answer: 1, explain: 'Argumen ke-4 XLOOKUP adalah if_not_found.' },
+        { type: 'formula', bab: 'Bab 4 · Lookup', level: 'advance', q: 'Bungkus =VLOOKUP(A2;$E$2:$G$20;2;0) agar jika tidak ketemu tampil "-".', accept: ['=IFERROR(VLOOKUP(A2;$E$2:$G$20;2;0);"-")', '=IFNA(VLOOKUP(A2;$E$2:$G$20;2;0);"-")'], hint: '=FUNGSI(...', explain: 'IFERROR/IFNA menangkap #N/A.' },
+        { type: 'mcq', bab: 'Bab 4 · Lookup', level: 'advance', q: 'Untuk mencocokkan kombinasi NOPOL + WEEK pada lookup, cara yang tepat adalah...', options: ['Menggabungkan kunci (NOPOL&WEEK)', 'Memakai DAY()', 'Menghapus header', 'Mengubah ke Pivot'], answer: 0, explain: 'Kunci komposit menyatukan dua kolom menjadi satu identitas.' },
+        { type: 'mcq', bab: 'Bab 4 · Lookup', level: 'advance', q: 'MATCH dengan match_type = 0 mensyaratkan data...', options: ['Wajib ascending', 'Wajib descending', 'Tidak wajib terurut', 'Harus angka bulat'], answer: 2, explain: 'Match type 0 mencari exact match tanpa perlu sort.' }
+      ],
+      bab5: [
+        { type: 'mcq', bab: 'Bab 5 · Shortcut', level: 'basic', q: 'Shortcut membuka dialog Paste Special adalah...', options: ['Ctrl + Alt + V', 'Ctrl + Shift + V', 'Alt + Enter', 'F4'], answer: 0, explain: 'Ctrl + Alt + V membuka Paste Special.' },
+        { type: 'formula', bab: 'Bab 5 · Shortcut', level: 'basic', q: 'Ketik shortcut untuk mengunci referensi sel (absolut $A$1):', accept: ['F4'], hint: 'Jawab disini', explain: 'F4 memutar referensi relatif ↔ absolut.' },
+        { type: 'mcq', bab: 'Bab 5 · Shortcut', level: 'basic', q: 'Shortcut mengaktifkan/menonaktifkan AutoFilter pada tabel adalah...', options: ['Ctrl + Shift + L', 'Ctrl + T', 'Ctrl + H', 'Ctrl + K'], answer: 0, explain: 'Ctrl + Shift + L toggles Filter.' },
+        { type: 'formula', bab: 'Bab 5 · Shortcut', level: 'basic', q: 'Ketik shortcut untuk Find & Replace:', accept: ['CTRL+H'], hint: 'Jawab Disini', explain: 'Ctrl + H membuka tab Replace.' },
+        { type: 'mcq', bab: 'Bab 5 · Shortcut', level: 'basic', q: 'Shortcut berpindah antar sheet ke kanan adalah...', options: ['Ctrl + Page Down', 'Ctrl + Tab', 'Alt + Tab', 'Shift + F11'], answer: 0, explain: 'Ctrl + Page Down ke sheet berikutnya.' },
+        { type: 'mcq', bab: 'Bab 5 · Shortcut', level: 'advance', q: 'Shortcut mengulang aksi terakhir di Excel adalah...', options: ['F4', 'F2', 'F9', 'F12'], answer: 0, explain: 'F4 juga berfungsi sebagai Redo/Repeat.' },
+        { type: 'formula', bab: 'Bab 5 · Shortcut', level: 'advance', q: 'Ketik shortcut untuk masuk ke mode edit isi sel aktif:', accept: ['F2'], hint: 'Jawab Disini', explain: 'F2 mengaktifkan edit langsung di sel.' },
+        { type: 'mcq', bab: 'Bab 5 · Shortcut', level: 'advance', q: 'Shortcut memilih seluruh blok data yang bersebelahan (Current Region) adalah...', options: ['Ctrl + A', 'Ctrl + Space', 'Shift + Space', 'Alt + ='], answer: 0, explain: 'Ctrl + A memilih blok data aktif.' },
+        { type: 'formula', bab: 'Bab 5 · Shortcut', level: 'advance', q: 'Ketik shortcut AutoSum cepat:', accept: ['ALT+=', 'ALT+SHIFT+='], hint: 'Jawab Disini', explain: 'Alt + = menyisipkan SUM otomatis.' },
+        { type: 'mcq', bab: 'Bab 5 · Shortcut', level: 'advance', q: 'Shortcut menyisipkan baris baru cepat setelah memilih baris adalah...', options: ['Ctrl + Shift + +', 'Ctrl + -', 'Ctrl + ;', 'Ctrl + :'], answer: 0, explain: 'Ctrl + Shift + + menyisipkan baris/kolom.' }
+      ]
+    };
+
+    let currentMode = 'mix_basic';
+    let activeQuestions = [];
+
+    const modeSelector = document.getElementById('modeSelector');
+    const modeBadge = document.getElementById('modeBadge');
+    const questionsContainer = document.getElementById('questionsContainer');
+    const quizForm = document.getElementById('quizForm');
+    const resultSection = document.getElementById('resultSection');
+    const reviewContainer = document.getElementById('reviewContainer');
+    const resultTitle = document.getElementById('resultTitle');
+    const formError = document.getElementById('formError');
+    const canvas = document.getElementById('resultCanvas');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const retryBtn = document.getElementById('retryBtn');
+
+    function normalizeFormula(str) {
+      return (str || '')
+        .trim()
+        .toUpperCase()
+        .replace(/\s+/g, '')
+        .replace(/,/g, ';');
+    }
+
+    function getQuestionsByMode(mode) {
+      if (mode === 'mix_basic') {
+        return ['bab1', 'bab2', 'bab3', 'bab4', 'bab5'].flatMap((b) => BANK_BY_BAB[b].slice(0, 2));
+      }
+      if (mode === 'mix_advance') {
+        return ['bab1', 'bab2', 'bab3', 'bab4', 'bab5'].flatMap((b) =>
+          BANK_BY_BAB[b].filter((q) => q.level === 'advance').slice(0, 2)
+        );
+      }
+      return BANK_BY_BAB[mode] || [];
+    }
+
+    function renderModeSelector() {
+      modeSelector.innerHTML = Object.entries(TEST_MODES).map(([key, cfg]) => {
+        const active = key === currentMode;
+        return `
+          <button type="button" data-mode="${key}" class="mode-btn text-left p-3.5 rounded-xl border transition-all ${
+            active
+              ? 'border-[#15ACF7] bg-sky-50/80 dark:bg-sky-950/40 ring-2 ring-[#15ACF7]/30'
+              : 'border-slate-200 dark:border-slate-700 hover:border-[#15ACF7]'
+          }">
+            <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">${cfg.label}</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${cfg.desc}</div>
+          </button>
+        `;
+      }).join('');
+
+      modeSelector.querySelectorAll('.mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentMode = btn.dataset.mode;
+          modeBadge.textContent = TEST_MODES[currentMode].label;
+          renderModeSelector();
+          renderQuestions();
+        });
+      });
+    }
+
+    function renderQuestions() {
+      activeQuestions = getQuestionsByMode(currentMode);
+      questionsContainer.innerHTML = '';
+
+      activeQuestions.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-3';
+
+        const inputHtml = item.type === 'formula'
+          ? `
+            <div class="space-y-1.5">
+              <input
+                type="text"
+                name="q${idx}"
+                data-type="formula"
+                required
+                placeholder="Ketik jawaban (contoh: ${item.hint || '=FUNGSI(..:..)'})"
+                class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#15ACF7]"
+              />
+              <div class="text-[11px] text-slate-400">Gunakan titik koma (;) sesuai panduan. Tidak sensitif huruf besar/kecil.</div>
+            </div>
+          `
+          : `
+            <div class="grid grid-cols-1 gap-2 pt-1">
+              ${item.options.map((opt, oIdx) => `
+                <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-[#15ACF7] hover:bg-sky-50/40 dark:hover:bg-slate-800/70 cursor-pointer transition-colors">
+                  <input type="radio" name="q${idx}" value="${oIdx}" class="mt-0.5 accent-[#15ACF7]" required />
+                  <span class="text-xs sm:text-sm font-mono text-slate-700 dark:text-slate-200 break-words">${opt}</span>
+                </label>
+              `).join('')}
+            </div>
+          `;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950/60 text-[#0C8AD1] dark:text-[#4AC0FF] border border-sky-200 dark:border-sky-800 text-[11px] font-bold">
+              ${item.bab} · ${item.type === 'formula' ? 'Input Rumus' : 'Pilihan Ganda'}
+            </span>
+            <span class="text-xs font-mono text-slate-400">Soal ${idx + 1}/${activeQuestions.length}</span>
+          </div>
+          <p class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white leading-relaxed">${item.q}</p>
+          ${inputHtml}
+        `;
+        questionsContainer.appendChild(card);
+      });
+    }
+
+    function gradeQuestion(item, idx) {
+      if (item.type === 'formula') {
+        const inp = document.querySelector(`input[name="q${idx}"]`);
+        const userVal = inp ? inp.value.trim() : '';
+        const normUser = normalizeFormula(userVal);
+        const isRight = item.accept.some((acc) => normalizeFormula(acc) === normUser);
+        return {
+          isRight,
+          userLabel: userVal || '(kosong)',
+          keyLabel: item.accept[0]
+        };
+      }
+      const sel = document.querySelector(`input[name="q${idx}"]:checked`);
+      const ans = sel ? Number(sel.value) : -1;
+      return {
+        isRight: ans === item.answer,
+        userLabel: ans >= 0 ? item.options[ans] : '(kosong)',
+        keyLabel: item.options[item.answer]
+      };
+    }
+
+    function getPredicate(score) {
+      if (score >= 90) return { label: 'Sangat Menguasai', color: '#10B981' };
+      if (score >= 70) return { label: 'Kompeten', color: '#15ACF7' };
+      if (score >= 50) return { label: 'Cukup Baik', color: '#F59E0B' };
+      return { label: 'Perlu Latihan Lagi', color: '#EF4444' };
+    }
+
+    function drawResultCard(name, correct, total, babStats) {
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+      const score = Math.round((correct / total) * 100);
+      const pred = getPredicate(score);
+      const modeLabel = TEST_MODES[currentMode].label;
+      const dateStr = new Date().toLocaleDateString('id-ID', {
+        day: '2-digit', month: 'long', year: 'numeric'
+      });
+
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#FFFFFF');
+      bg.addColorStop(1, '#EAF5FE');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const bar = ctx.createLinearGradient(0, 0, W, 0);
+      bar.addColorStop(0, '#15ACF7');
+      bar.addColorStop(1, '#0C8AD1');
+      ctx.fillStyle = bar;
+      ctx.fillRect(0, 0, W, 14);
+
+      ctx.strokeStyle = '#CBE7FA';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(24, 34, W - 48, H - 58);
+
+      ctx.fillStyle = '#15ACF7';
+      ctx.beginPath();
+      ctx.roundRect(64, 68, 56, 56, 14);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 26px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('mz', 92, 97);
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#0C8AD1';
+      ctx.font = 'bold 18px Inter, sans-serif';
+      ctx.fillText('HASIL EVALUASI · E-BOOK EXCEL OPERASIONAL', 138, 72);
+
+      ctx.fillStyle = '#0F172A';
+      ctx.font = 'bold 28px Inter, sans-serif';
+      ctx.fillText('Laporan Penyelesaian Tes Latihan', 138, 98);
+
+      ctx.strokeStyle = '#DCEBF7';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(64, 152);
+      ctx.lineTo(W - 64, 152);
+      ctx.stroke();
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '600 18px Inter, sans-serif';
+      ctx.fillText('PESERTA', 64, 180);
+
+      ctx.fillStyle = '#0F172A';
+      ctx.font = 'bold 42px Inter, sans-serif';
+      const displayName = name.length > 32 ? name.slice(0, 32) + '…' : name;
+      ctx.fillText(displayName, 64, 208);
+
+      ctx.fillStyle = '#0C8AD1';
+      ctx.font = 'bold 18px Inter, sans-serif';
+      ctx.fillText(`Mode: ${modeLabel}`, 64, 266);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '500 17px Inter, sans-serif';
+      ctx.fillText(`Tanggal: ${dateStr}`, 64, 294);
+
+      ctx.fillStyle = '#0F172A';
+      ctx.beginPath();
+      ctx.roundRect(W - 350, 178, 286, 190, 24);
+      ctx.fill();
+
+      ctx.fillStyle = '#7DD3FC';
+      ctx.font = 'bold 18px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('SKOR AKHIR', W - 207, 206);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 78px Inter, sans-serif';
+      ctx.fillText(`${score}`, W - 207, 234);
+
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = '600 20px Inter, sans-serif';
+      ctx.fillText(`${correct} dari ${total} Benar`, W - 207, 328);
+
+      ctx.fillStyle = pred.color;
+      ctx.beginPath();
+      ctx.roundRect(64, 330, 270, 44, 22);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 19px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(pred.label.toUpperCase(), 199, 353);
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#0F172A';
+      ctx.font = 'bold 22px Inter, sans-serif';
+      ctx.fillText('Ringkasan Penguasaan per Bab', 64, 408);
+
+      const entries = Object.entries(babStats);
+      const colW = (W - 128 - 20) / 2;
+      entries.forEach(([bab, st], i) => {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const x = 64 + col * (colW + 20);
+        const y = 448 + row * 66;
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#DCEBF7';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(x, y, colW, 52, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#334155';
+        ctx.font = '600 18px Inter, sans-serif';
+        ctx.fillText(bab, x + 20, y + 16);
+
+        ctx.fillStyle = st.c === st.t ? '#10B981' : '#0C8AD1';
+        ctx.font = 'bold 18px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(`${st.c}/${st.t} benar`, x + colW - 20, y + 16);
+        ctx.textAlign = 'left';
+      });
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '500 16px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('© 2026 Muhammad Muzany Mulyoutomo · E-Book Panduan Excel Operasional', W / 2, H - 56);
+    }
+
+    quizForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('userName').value.trim();
+      if (!name) {
+        formError.textContent = 'Mohon isi Nama Lengkap terlebih dahulu.';
+        formError.classList.remove('hidden');
+        return;
+      }
+      formError.classList.add('hidden');
+
+      let correct = 0;
+      const babStats = {};
+      reviewContainer.innerHTML = '';
+
+      activeQuestions.forEach((item, idx) => {
+        const graded = gradeQuestion(item, idx);
+        if (graded.isRight) correct++;
+
+        const babKey = item.bab.split(' · ')[0];
+        if (!babStats[babKey]) babStats[babKey] = { c: 0, t: 0 };
+        babStats[babKey].t++;
+        if (graded.isRight) babStats[babKey].c++;
+
+        const rev = document.createElement('div');
+        rev.className = `p-4 rounded-xl border text-xs sm:text-sm space-y-1.5 ${
+          graded.isRight
+            ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800'
+            : 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800'
+        }`;
+        rev.innerHTML = `
+          <div class="flex items-center justify-between gap-2 font-bold">
+            <span class="${graded.isRight ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}">
+              ${graded.isRight ? '✔ Benar' : '✘ Kurang Tepat'} · Soal ${idx + 1} (${item.bab})
+            </span>
+          </div>
+          <p class="text-slate-800 dark:text-slate-200 font-medium">${item.q}</p>
+          <p class="text-slate-600 dark:text-slate-300">
+            <strong>Jawabanmu:</strong> <code class="font-mono">${graded.userLabel}</code> &middot;
+            <strong>Kunci:</strong> <code class="font-mono text-[#0C8AD1] dark:text-[#4AC0FF]">${graded.keyLabel}</code>
+          </p>
+          <p class="text-slate-600 dark:text-slate-400"><em>Pembahasan:</em> ${item.explain}</p>
+        `;
+        reviewContainer.appendChild(rev);
+      });
+
+      const score = Math.round((correct / activeQuestions.length) * 100);
+      resultTitle.textContent = `${name} — Skor ${score} (${correct}/${activeQuestions.length})`;
+      drawResultCard(name, correct, activeQuestions.length, babStats);
+
+      quizForm.classList.add('hidden');
+      resultSection.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      const name = document.getElementById('userName').value.trim().replace(/[^a-zA-Z0-9]+/g, '-') || 'Peserta';
+      const link = document.createElement('a');
+      link.download = `Hasil-Tes-Excel-${currentMode}-${name}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    retryBtn.addEventListener('click', () => {
+      const savedName = document.getElementById('userName').value;
+      quizForm.reset();
+      document.getElementById('userName').value = savedName;
+      resultSection.classList.add('hidden');
+      quizForm.classList.remove('hidden');
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    renderModeSelector();
+    renderQuestions();
+  </script>
+</body>
+</html>
