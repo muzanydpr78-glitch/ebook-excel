@@ -97,41 +97,41 @@
     <section id="resultSection" class="hidden space-y-6">
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-  <div class="space-y-1 min-w-0">
-    <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-bold uppercase tracking-wider">Hasil Evaluasi</span>
-    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug" id="resultTitle">Skor Kamu</h2>
-  </div>
-</div>
+          <div class="space-y-1 min-w-0">
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-bold uppercase tracking-wider">Hasil Evaluasi</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug" id="resultTitle">Skor Kamu</h2>
+          </div>
+        </div>
 
-<div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-950">
-  <canvas id="resultCanvas" width="1200" height="760" class="w-full h-auto block"></canvas>
-</div>
+        <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-950">
+          <canvas id="resultCanvas" width="1200" height="720" class="w-full h-auto block"></canvas>
+        </div>
 
-<!-- Action bar sejajar tepat di bawah kartu PNG -->
-<div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
-  <p class="text-xs text-slate-500 dark:text-slate-400">
-    Kartu hasil siap disimpan sebagai gambar PNG atau dipakai untuk latihan mode lain.
-  </p>
-  <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-    <button
-      type="button"
-      id="retryBtn"
-      class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 transition-colors whitespace-nowrap"
-    >
-      Ganti Mode / Ulangi
-    </button>
-    <button
-      type="button"
-      id="downloadBtn"
-      class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#15ACF7] hover:bg-[#0C8AD1] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors whitespace-nowrap"
-    >
-      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" /></svg>
-      Unduh Hasil (PNG)
-    </button>
-  </div>
-</div>
+        <!-- Action bar sejajar tepat di bawah kartu PNG -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
+          <p id="downloadStatus" class="text-xs text-slate-500 dark:text-slate-400">
+            Kartu hasil siap disimpan sebagai gambar PNG atau dipakai untuk latihan mode lain.
+          </p>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              id="retryBtn"
+              class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 transition-colors whitespace-nowrap"
+            >
+              Ganti Mode / Ulangi
+            </button>
+            <button
+              type="button"
+              id="downloadBtn"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#15ACF7] hover:bg-[#0C8AD1] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors whitespace-nowrap"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" /></svg>
+              Unduh Hasil (PNG)
+            </button>
+          </div>
+        </div>
 
-        <div class="pt-2 space-y-3">
+        <div class="pt-3 space-y-3 border-t border-slate-100 dark:border-slate-800">
           <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Rincian Jawaban &amp; Pembahasan</h3>
           <div id="reviewContainer" class="space-y-3"></div>
         </div>
@@ -172,8 +172,8 @@
         { type: 'formula', bab: 'Bab 1 · Basic', level: 'basic', q: 'Tulis rumus mencari nilai tertinggi di rentang C2:C50.', accept: ['=MAX(C2:C50)'], explain: 'Gunakan =MAX(C2:C50).' },
         { type: 'formula', bab: 'Bab 1 · Basic', level: 'basic', q: 'Tulis rumus mencari nilai terendah di rentang C2:C50.', accept: ['=MIN(C2:C50)'], explain: 'Gunakan =MIN(C2:C50).' },
         { type: 'formula', bab: 'Bab 1 · Basic', level: 'basic', q: 'Tulis rumus mengambil angka tanggal (1–31) dari sel A2.', accept: ['=DAY(A2)'], explain: 'Gunakan =DAY(A2).' },
-        { type: 'formula', bab: 'Bab 1 · Basic', level: 'advance', q: 'Tulis rumus mengubah tanggal di A2 menjadi nama hari lengkap (dddd).', accept: ['=TEXT(A2;"dddd")'], explain: 'Format "dddd" menampilkan nama hari lengkap.' },
-        { type: 'formula', bab: 'Bab 1 · Basic', level: 'advance', q: 'Tulis rumus mengubah tanggal di A2 menjadi singkatan bulan 3 huruf (mmm).', accept: ['=TEXT(A2;"mmm")'], explain: 'Format "mmm" menampilkan singkatan bulan.' },
+        { type: 'formula', bab: 'Bab 1 · Basic', level: 'advance', q: 'Tulis rumus mengubah tanggal di A2 menjadi nama hari lengkap (Friday).', accept: ['=TEXT(A2;"dddd")'], explain: 'Format "dddd" menampilkan nama hari lengkap.' },
+        { type: 'formula', bab: 'Bab 1 · Basic', level: 'advance', q: 'Tulis rumus mengubah tanggal di A2 menjadi singkatan bulan 3 huruf (Aug).', accept: ['=TEXT(A2;"mmm")'], explain: 'Format "mmm" menampilkan singkatan bulan.' },
         { type: 'formula', bab: 'Bab 1 · Basic', level: 'advance', q: 'A2 berisi LIVIA-BONDOWOSO / SWS-GRESIK. Tulis rumus LEFT dinamis sebelum tanda "-".', accept: ['=LEFT(A2;FIND("-";A2)-1)', '=IFERROR(LEFT(A2;FIND("-";A2)-1);A2)'], explain: 'FIND("-")-1 mengambil panjang tepat sebelum tanda "-".' }
       ],
       bab2: [
@@ -237,6 +237,7 @@
     const reviewContainer = document.getElementById('reviewContainer');
     const resultTitle = document.getElementById('resultTitle');
     const formError = document.getElementById('formError');
+    const downloadStatus = document.getElementById('downloadStatus');
     const canvas = document.getElementById('resultCanvas');
     const downloadBtn = document.getElementById('downloadBtn');
     const retryBtn = document.getElementById('retryBtn');
@@ -366,11 +367,75 @@
       return { label: 'Perlu Latihan Lagi', color: '#EF4444' };
     }
 
+    function wrapNameLines(ctx, text, maxW, fontSize) {
+      ctx.font = `bold ${fontSize}px Inter, sans-serif`;
+      const words = text.trim().split(/\s+/).filter(Boolean);
+      const lines = [];
+      let current = '';
+
+      for (const word of words) {
+        const candidate = current ? `${current} ${word}` : word;
+        if (ctx.measureText(candidate).width <= maxW) {
+          current = candidate;
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
     function drawResultCard(name, correct, total, babStats) {
       const entries = Object.entries(babStats);
+      const isSingleBab = entries.length === 1;
       const rows = Math.max(1, Math.ceil(entries.length / 2));
       const W = 1200;
-      const H = Math.max(660, 460 + rows * 84 + 90);
+
+      const scoreBoxX = W - 350;
+      const scoreBoxW = 286;
+      const nameAreaX = 64;
+      const nameMaxW = scoreBoxX - nameAreaX - 36;
+
+      const measureCtx = canvas.getContext('2d');
+      let nameFontSize = 42;
+      let nameLines = wrapNameLines(measureCtx, name, nameMaxW, nameFontSize);
+
+      if (nameLines.length > 2) {
+        nameFontSize = 33;
+        nameLines = wrapNameLines(measureCtx, name, nameMaxW, nameFontSize);
+      }
+
+      if (nameLines.length > 2) {
+        const overflow = nameLines.slice(1).join(' ');
+        nameLines = [nameLines[0]];
+        let clipped = overflow;
+        measureCtx.font = `bold ${nameFontSize}px Inter, sans-serif`;
+        while (clipped.length > 1 && measureCtx.measureText(clipped + '…').width > nameMaxW) {
+          clipped = clipped.slice(0, -1);
+        }
+        nameLines.push(clipped + '…');
+      }
+
+      const nameStartY = 208;
+      const nameLineH = nameFontSize + 6;
+      const afterNameY = nameStartY + nameLines.length * nameLineH + 10;
+      const metaBlockBottom = afterNameY + 52;
+      const scoreBoxBottom = 178 + 190;
+      const badgeY = Math.max(metaBlockBottom + 10, 330);
+      const badgeBottom = badgeY + 44;
+
+      const summaryTitleY = Math.max(408, Math.max(scoreBoxBottom, badgeBottom) + 34);
+      const summaryCardStartY = summaryTitleY + 40;
+      const summaryBottom = summaryCardStartY + rows * 84;
+
+      const sigW = 260;
+      const sigX = W - 64 - sigW;
+      const sigBlockY = isSingleBab ? summaryTitleY : summaryBottom + 18;
+      const sigBlockBottom = sigBlockY + 96;
+      const contentBottom = Math.max(summaryBottom, sigBlockBottom);
+      const H = contentBottom + 74;
+
       canvas.width = W;
       canvas.height = H;
 
@@ -427,61 +492,65 @@
 
       ctx.fillStyle = '#64748B';
       ctx.font = '600 18px Inter, sans-serif';
-      ctx.fillText('PESERTA', 64, 180);
+      ctx.fillText('PESERTA', nameAreaX, 180);
 
       ctx.fillStyle = '#0F172A';
-      ctx.font = 'bold 42px Inter, sans-serif';
-      const displayName = name.length > 32 ? name.slice(0, 32) + '…' : name;
-      ctx.fillText(displayName, 64, 208);
+      ctx.font = `bold ${nameFontSize}px Inter, sans-serif`;
+      nameLines.forEach((line, idx) => {
+        ctx.fillText(line, nameAreaX, nameStartY + idx * nameLineH, nameMaxW);
+      });
 
       ctx.fillStyle = '#0C8AD1';
       ctx.font = 'bold 18px Inter, sans-serif';
-      ctx.fillText(`Mode: ${modeLabel}`, 64, 266);
+      ctx.fillText(`Mode: ${modeLabel}`, nameAreaX, afterNameY);
 
       ctx.fillStyle = '#64748B';
       ctx.font = '500 17px Inter, sans-serif';
-      ctx.fillText(`Tanggal: ${dateStr}`, 64, 294);
+      ctx.fillText(`Tanggal: ${dateStr}`, nameAreaX, afterNameY + 28);
 
       ctx.fillStyle = '#0F172A';
       ctx.beginPath();
-      ctx.roundRect(W - 350, 178, 286, 190, 24);
+      ctx.roundRect(scoreBoxX, 178, scoreBoxW, 190, 24);
       ctx.fill();
 
       ctx.fillStyle = '#7DD3FC';
       ctx.font = 'bold 18px Inter, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('SKOR AKHIR', W - 207, 206);
+      ctx.fillText('SKOR AKHIR', scoreBoxX + scoreBoxW / 2, 206);
 
       ctx.fillStyle = '#FFFFFF';
       ctx.font = 'bold 78px Inter, sans-serif';
-      ctx.fillText(`${score}`, W - 207, 234);
+      ctx.fillText(`${score}`, scoreBoxX + scoreBoxW / 2, 234);
 
       ctx.fillStyle = '#CBD5E1';
       ctx.font = '600 20px Inter, sans-serif';
-      ctx.fillText(`${correct} dari ${total} Benar`, W - 207, 328);
+      ctx.fillText(`${correct} dari ${total} Benar`, scoreBoxX + scoreBoxW / 2, 328);
 
       ctx.fillStyle = pred.color;
       ctx.beginPath();
-      ctx.roundRect(64, 330, 270, 44, 22);
+      ctx.roundRect(nameAreaX, badgeY, 270, 44, 22);
       ctx.fill();
       ctx.fillStyle = '#FFFFFF';
       ctx.font = 'bold 19px Inter, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(pred.label.toUpperCase(), 199, 353);
+      ctx.fillText(pred.label.toUpperCase(), nameAreaX + 135, badgeY + 23);
 
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
       ctx.fillStyle = '#0F172A';
       ctx.font = 'bold 22px Inter, sans-serif';
-      ctx.fillText('Ringkasan Penguasaan per Bab', 64, 408);
+      ctx.fillText('Ringkasan Penguasaan per Bab', 64, summaryTitleY);
 
-      const colW = (W - 128 - 20) / 2;
+      const gridFullW = W - 128 - 20;
+      const singleBabCardW = Math.min(gridFullW / 2, sigX - 64 - 36);
+      const colW = isSingleBab ? singleBabCardW : gridFullW / 2;
+
       entries.forEach(([babKey, st], i) => {
         const col = i % 2;
         const row = Math.floor(i / 2);
         const x = 64 + col * (colW + 20);
-        const y = 448 + row * 84;
+        const y = summaryCardStartY + row * 84;
         const cardH = 70;
 
         ctx.fillStyle = '#FFFFFF';
@@ -512,10 +581,43 @@
         ctx.fillText(clippedSub, x + 20, y + 40);
       });
 
+      // Blok identitas pembuat (bersih tanpa gambar TTD)
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#64748B';
+      ctx.font = '500 14px Inter, sans-serif';
+      ctx.fillText('Disusun dan Diverifikasi oleh,', W - 64, sigBlockY);
+
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(W - 64 - 230, sigBlockY + 46);
+      ctx.lineTo(W - 64, sigBlockY + 46);
+      ctx.stroke();
+
+      ctx.fillStyle = '#0F172A';
+      ctx.font = 'bold 17px Inter, sans-serif';
+      ctx.fillText('Muhammad Muzany Mulyoutomo', W - 64, sigBlockY + 56);
+
+      ctx.fillStyle = '#0C8AD1';
+      ctx.font = '600 13px Inter, sans-serif';
+      ctx.fillText('Member of The Avengers', W - 64, sigBlockY + 78);
+
+      // Footer kartu PNG
       ctx.fillStyle = '#64748B';
       ctx.font = '500 16px Inter, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('© 2026 Muhammad Muzany Mulyoutomo · E-Book Panduan Excel Operasional', W / 2, H - 56);
+      ctx.fillText('© 2026 Muhammad Muzany Mulyoutomo · E-Book Panduan Excel Operasional', W / 2, H - 52);
+    }
+
+    function triggerDownloadUrl(href, filename) {
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = href;
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
     }
 
     quizForm.addEventListener('submit', (e) => {
@@ -578,15 +680,32 @@
 
       quizForm.classList.add('hidden');
       resultSection.classList.remove('hidden');
+      downloadStatus.textContent = 'Kartu hasil siap disimpan sebagai gambar PNG atau dipakai untuk latihan mode lain.';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     downloadBtn.addEventListener('click', () => {
-      const name = document.getElementById('userName').value.trim().replace(/[^a-zA-Z0-9]+/g, '-') || 'Peserta';
-      const link = document.createElement('a');
-      link.download = `Hasil-Tes-Excel-${currentMode}-${name}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+      const safeName = (document.getElementById('userName').value || 'Peserta')
+        .trim()
+        .replace(/[^a-zA-Z0-9]+/g, '-') || 'Peserta';
+      const filename = `Hasil-Tes-Excel-${currentMode}-${safeName}.png`;
+
+      if (typeof canvas.toBlob === 'function') {
+        canvas.toBlob((blob) => {
+          if (blob) {
+            const url = URL.createObjectURL(blob);
+            triggerDownloadUrl(url, filename);
+            downloadStatus.textContent = `Mengunduh ${filename}...`;
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+            return;
+          }
+          triggerDownloadUrl(canvas.toDataURL('image/png'), filename);
+          downloadStatus.textContent = `Mengunduh ${filename}...`;
+        }, 'image/png');
+      } else {
+        triggerDownloadUrl(canvas.toDataURL('image/png'), filename);
+        downloadStatus.textContent = `Mengunduh ${filename}...`;
+      }
     });
 
     retryBtn.addEventListener('click', () => {
